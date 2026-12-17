@@ -1,85 +1,49 @@
 # Scrunch
 
-Shrink photos, PDFs and videos right in your browser. Nothing gets uploaded.
+[Scrunch](https://scrunch.guptamohit.com/) is an open-source image, PDF and video compressor for desktop and mobile browsers. It processes files on your device without uploads or an account. Scrunch is free forever, with no ads, watermarks, paid tiers or file-count quotas. Batch size depends on available memory.
 
-Scrunch is a single web page that compresses files on your own device. Drop in a batch of images, PDFs and videos, pick how hard to squeeze, and save the smaller files. No account, no server, no copy kept anywhere. Once the page has loaded it keeps working with Wi‑Fi off.
+## Compress a batch
 
-## Free, forever
+Choose, drop or paste files. Start with **Email**, **Website**, **Portfolio** or **Messaging**. **Auto** adapts to each file. For manual control, choose Light, Balanced, Max or Custom. The [compression guide](index.md) lists the presets and size targets.
 
-Scrunch is free and will always be free. No paywall, no premium tier, no sign-up, no ads, no limits on how many files you squeeze. It is a side project made for fun, not a business, and it costs nothing to run because your own device does all the work.
+A size target applies to **each file**. If Scrunch can’t meet it, the receipt shows the best result it found and marks it over target. Adjust one receipt independently, retry a failed file or download the results individually or as a ZIP. New copies use tidy filenames such as `Team-photo-scrunched.jpg`. If a batch finishes in the background, the tab title shows **Done**.
 
-## Runs 100% on your device
+- **Images** — Export JPG, PNG, WebP or AVIF. **Same** converts iPhone HEIC photos to JPG. Auto detects graphics and fine detail. Compare versions with split view, pan and zoom. Re-encoded images are capped at about 16 megapixels and omit location tags. Format conversions can produce larger files.
+- **PDFs** — Compare pages before and after compression. Scrunch compacts page data and eligible images while preserving selectable text. It keeps the original when it detects a signature or can’t verify a smaller copy. Unlock password-protected PDFs first.
+- **Videos** — Preview the result before saving. MP4 encoding requires WebCodecs and compatible browser codecs. Scrunch keeps the original if it’s smaller or conversion would lose audio.
 
-- Your files are opened, squeezed and saved inside your browser tab. They are never uploaded anywhere.
-- There is no server that could receive a file, so there is nothing to store, sell or leak.
-- Load the page, turn off Wi‑Fi, and it still works. That is the simplest way to check. (Saving as AVIF and opening HEIC photos fetch a small codec the first time you use them.)
-- Close the tab and everything is gone. Scrunch keeps no copy of anything.
+## Privacy and offline use
 
-## Privacy
+Clearing the tray, reloading or closing the tab removes the queue. Kept originals retain their metadata. The browser remembers compression settings, sound preference and total bytes saved on export. Sound is on by default.
 
-- No account, no cookies. Your files never leave your device.
-- The hosted site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) for anonymous, cookie-free counts: page visits, and rounded counts of what gets squeezed (file type like photo, PDF or video, roughly how many, roughly how much space was saved). It never sees file names, file contents or exact sizes.
-- Photos have their location data (EXIF/GPS) removed when they are re-saved.
-- The only things the page fetches from the internet are its own code libraries and fonts (see below), the same for every visitor.
+The hosted site uses cookie-free Vercel Web Analytics for anonymous visits, file categories and rounded counts of files processed and space saved. Scrunch excludes filenames, file contents, previews and exact sizes from analytics. See [Security](SECURITY.md) for details and private reporting.
 
-## Open source
+Open Scrunch online and wait for **Offline ready**. The service worker caches the app, fonts and [bundled libraries](vendor/README.md), including WebAssembly codecs for AVIF output and HEIC decoding. You can then reopen Scrunch without a connection. **Install Scrunch** appears when the browser offers installation.
 
-The full code is in this repository under the [MIT License](LICENSE). You can read exactly what it does, run your own copy, fork it, change it and share it, for free.
+## Run locally
 
-## What it does
+From the repository root, start a static server and open [localhost](http://localhost:8000/).
 
-- **Photos** (JPG, PNG, WebP, AVIF, HEIC): re-encoded at the quality you pick, large photos resized, location data removed. Save as the same format, JPG, WebP, AVIF or PNG. iPhone HEIC photos open in every browser.
-- **Smart quality:** screenshots and graphics are spotted automatically and kept crisp; photos get the full squeeze.
-- **PDFs:** the pictures inside are recompressed; text stays sharp and selectable.
-- **Size limit:** pick "Files under" 500 KB, 1, 2 or 5 MB. Photos lower their quality, then their size, until they fit; PDFs step their pictures down. Videos are not affected.
-- **File names** are tidied for upload forms (spaces and odd symbols become dashes) and end in `-scrunched`.
-- When a batch finishes while you are in another tab, the tab title changes to "✓ Done".
-- **Videos** (MP4, MOV, WebM, MKV): re-encoded with the browser's built-in video hardware, saved as MP4, sound left untouched.
-- Four squeeze levels (Light, Balanced, Max, Custom), before/after compare for photos, save one file or everything as a .zip.
-- If a file can't get any smaller you get the original back, stamped "As is".
-- Your last settings are remembered in your own browser (nothing is sent anywhere).
-
-## How it works
-
-Everything runs client-side in plain HTML, CSS and JavaScript. There is no build step and no backend.
-
-| Job | Done with |
-| --- | --- |
-| Images | Canvas API, plus WebAssembly codecs loaded only when needed: [jSquash AVIF](https://github.com/jamsinclair/jSquash) for AVIF output and [heic-to](https://github.com/hoppergee/heic-to) (libheif) for HEIC outside Safari |
-| PDFs | [pdf-lib](https://github.com/Hopding/pdf-lib) |
-| Video | [Mediabunny](https://github.com/Vanilagy/mediabunny) on top of WebCodecs |
-| Zip download | [JSZip](https://github.com/Stuk/jszip) |
-
-The libraries load from public CDNs (cdnjs and jsDelivr). Fonts are Unbounded and Outfit from Google Fonts.
-
-## Run it locally
-
-It is one file. Open `index.html` in a browser, or serve the folder:
-
-```bash
-npx serve .
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 ## Deploy
 
-On Vercel: import the repository, choose the **Other** framework preset, leave the build command empty, and deploy. Any static host (Netlify, GitHub Pages, Cloudflare Pages) works the same way.
+After changing static assets, refresh the cache revision in `sw.js` with Node.js 22.14 or later.
 
-## Browser support
+```sh
+node tools/update-offline.mjs
+```
 
-Images and PDFs work in any modern browser. Video needs WebCodecs: recent Chrome, Edge and Safari.
+Serve these files together at the root of an HTTPS static host. Keep the directory structure intact. Vercel uses the headers in [vercel.json](vercel.json). Other hosts can apply equivalent headers and should serve JavaScript modules and WebAssembly with their correct media types.
 
-## Contributing
+- `index.html`, `controls.css`, `compare.js`, `sw.js`, `manifest.webmanifest` and the entire `vendor/` directory
+- `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `scrunch-share.jpg`
+- [llms.txt](llms.txt) and the [Markdown guide](index.md) for AI assistants, [robots.txt](robots.txt) for crawlers and [sitemap.xml](sitemap.xml) for search engines
 
-Issues and pull requests are welcome. Fork it, change it, make it yours.
-
-## Made by
-
-Designed and built by **Mohit Gupta**, a product designer in Toronto.
-
-- Portfolio: [guptamohit.com](https://guptamohit.com)
-- LinkedIn: [linkedin.com/in/mohit9994](https://www.linkedin.com/in/mohit9994)
-- Live site: [scrunch.guptamohit.com](https://scrunch.guptamohit.com)
+For a different domain, update the absolute URLs in the page metadata and public discovery files before refreshing the cache.
 
 ## License
 
-[MIT](LICENSE) © 2026 Mohit Gupta. Free to use, copy, change and share.
+[MIT](LICENSE) © 2026 [Mohit Gupta](https://guptamohit.com) · [LinkedIn](https://www.linkedin.com/in/mohit9994)
