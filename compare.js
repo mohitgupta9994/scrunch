@@ -1,5 +1,5 @@
 // A single split position and camera keep the two versions registered at any zoom.
-function createPreview({fmt,saveItem,flashSaved,resetSaved}){
+function createPreview({fmt,saveItem,flashSaved,resetSaved,decode,isHeic}){
   const $=id=>document.getElementById(id);
   const dialog=$('compare'), stage=$('stage'), frame=$('frame'), range=$('cmpRange');
   const before=$('beforeLayer'), after=$('afterLayer'), video=$('movie'), status=$('previewStatus');
@@ -68,7 +68,20 @@ function createPreview({fmt,saveItem,flashSaved,resetSaved}){
     frame.hidden=false;
     setSplit(50); zoom(0); report();
   }
-  async function image(url,label){
+  async function image(url,label,file){
+    if(file && isHeic(file.type)){
+      // The browser may not be able to display the HEIC source in an img.
+      const {src,w,h}=await decode(file);
+      try{
+        const scale=Math.min(1,Math.sqrt(16e6/(w*h)));
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(w*scale));
+        canvas.height=Math.max(1,Math.round(h*scale));
+        canvas.setAttribute('aria-label',label);
+        canvas.getContext('2d').drawImage(src,0,0,canvas.width,canvas.height);
+        return canvas;
+      }finally{ src.close?.(); }
+    }
     const img=new Image();
     img.alt=label; img.src=url; img.draggable=false;
     await img.decode();
@@ -187,7 +200,7 @@ function createPreview({fmt,saveItem,flashSaved,resetSaved}){
       if(pdf){ await pdfPreview(s); return; }
       s.urls=[item.file,item.out].map(blob=>URL.createObjectURL(blob));
       if(movie){ switchVideo(item.kept?0:1); return; }
-      const pair=await Promise.all(s.urls.map((url,i)=>image(url,i?'Compressed image':'Original image')));
+      const pair=await Promise.all(s.urls.map((url,i)=>image(url,i?'Compressed image':'Original image',i?item.out:item.file)));
       if(active===s) showPair(...pair);
     }catch{
       if(active===s) report('This preview is unavailable. You can still save the file.');

@@ -1,22 +1,24 @@
 # Scrunch
 
-[Scrunch](https://scrunch.guptamohit.com/) is a free, open-source image, PDF and video compressor that runs in your browser. It works offline and processes files on your device without an account or file uploads.
+[Scrunch](https://scrunch.guptamohit.com/) is an open-source image, PDF and video compressor for desktop and mobile browsers. It processes files on your device without uploads or an account. Scrunch is free forever, with no ads, watermarks, paid tiers or file-count quotas. Batch size depends on available memory.
 
 ## Compress a batch
 
-Choose, drop or paste files. Start with **Email**, **Website**, **Portfolio** or **Messaging**. **Auto** adapts to each file. For manual control, choose Light, Balanced, Max or Custom.
+Choose, drop or paste files. Start with **Email**, **Website**, **Portfolio** or **Messaging**. **Auto** adapts to each file. For manual control, choose Light, Balanced, Max or Custom. The [compression guide](index.md) lists the presets and size targets.
 
-A size target applies to **each file**. If Scrunch can’t meet it, the receipt shows the best result it found and marks it over target. Adjust one receipt independently, retry a failed file or download the results individually or as a ZIP.
+A size target applies to **each file**. If Scrunch can’t meet it, the receipt shows the best result it found and marks it over target. Adjust one receipt independently, retry a failed file or download the results individually or as a ZIP. New copies use tidy filenames such as `Team-photo-scrunched.jpg`. If a batch finishes in the background, the tab title shows **Done**.
 
-- **Images** — Compare fine details with split view, pan and zoom. Re-encoded images are capped at about 16 megapixels. JPG uses a white background. PNG and WebP support transparency. **Same** keeps the original if re-encoding would increase its size. Format conversions can produce larger files.
+- **Images** — Export JPG, PNG, WebP or AVIF. **Same** converts iPhone HEIC photos to JPG. Auto detects graphics and fine detail. Compare versions with split view, pan and zoom. Re-encoded images are capped at about 16 megapixels and omit location tags. Format conversions can produce larger files.
 - **PDFs** — Compare pages before and after compression. Scrunch compacts page data and eligible images while preserving selectable text. It keeps the original when it detects a signature or can’t verify a smaller copy. Unlock password-protected PDFs first.
 - **Videos** — Preview the result before saving. MP4 encoding requires WebCodecs and compatible browser codecs. Scrunch keeps the original if it’s smaller or conversion would lose audio.
 
 ## Privacy and offline use
 
-The queue lives in the tab until you clear it, reload or close it. Original files retain their metadata. Local storage holds the sound preference and a running total of bytes saved on export. The hosted site uses Vercel Web Analytics for page visits.
+Clearing the tray, reloading or closing the tab removes the queue. Kept originals retain their metadata. The browser remembers compression settings, sound preference and total bytes saved on export. Sound is on by default.
 
-Open Scrunch online and wait for **Offline ready**. The service worker caches the app, fonts and [bundled libraries](vendor/README.md). You can then reopen Scrunch without a connection. **Install Scrunch** appears when the browser offers installation.
+The hosted site uses cookie-free Vercel Web Analytics for anonymous visits, file categories and rounded counts of files processed and space saved. Scrunch excludes filenames, file contents, previews and exact sizes from analytics. See [Security](SECURITY.md) for details and private reporting.
+
+Open Scrunch online and wait for **Offline ready**. The service worker caches the app, fonts and [bundled libraries](vendor/README.md), including WebAssembly codecs for AVIF output and HEIC decoding. You can then reopen Scrunch without a connection. **Install Scrunch** appears when the browser offers installation.
 
 ## Run locally
 
@@ -34,7 +36,7 @@ After changing static assets, refresh the cache revision in `sw.js` with Node.js
 node tools/update-offline.mjs
 ```
 
-Serve these files together at the root of an HTTPS static host. Keep the directory structure intact.
+Serve these files together at the root of an HTTPS static host. Keep the directory structure intact. Vercel uses the headers in [vercel.json](vercel.json). Other hosts can apply equivalent headers and should serve JavaScript modules and WebAssembly with their correct media types.
 
 - `index.html`, `controls.css`, `compare.js`, `sw.js`, `manifest.webmanifest` and the entire `vendor/` directory
 - `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `scrunch-share.jpg`

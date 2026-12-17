@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scrunch — Free Image, PDF &amp; Video Compressor</title>
-<meta name="description" content="Compress JPG, PNG, WebP, PDF and video files in your browser for free. Set a size target, compare results and save a ZIP. No uploads or account required.">
+<meta name="description" content="Compress images, PDFs and videos in your browser for free. Open HEIC photos, save as AVIF or WebP, and set a size target per file. No uploads or sign-up.">
 <meta name="author" content="Mohit Gupta">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#07090e">
@@ -60,7 +60,8 @@
       "license": "https://github.com/mohitgupta9994/scrunch/blob/main/LICENSE",
       "image": "https://scrunch.guptamohit.com/scrunch-share.jpg?v=3",
       "featureList": [
-        "JPG, PNG and WebP image compression",
+        "JPG, PNG, WebP and AVIF image compression",
+        "HEIC and HEIF photo conversion",
         "PDF compression with selectable text",
         "Video compression to MP4",
         "Automatic compression and per-file size targets",
@@ -75,7 +76,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script defer src="vendor/jszip.min.js"></script>
 <script defer src="vendor/pdf-lib.min.js"></script>
-<!-- Vercel Web Analytics: cookieless page-view counts only. It never sees your files. -->
+<!-- Vercel Web Analytics: page views and aggregate usage by kind, count range and savings range. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -269,12 +270,12 @@ h1,h2,h3,p{margin:0}
 .key-dim{width:auto;color:var(--well-ink);padding:0 20px;height:48px;min-height:48px;font-weight:600;font-size:16px}
 .keys{display:grid;gap:8px}
 .keys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.keys.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.keys.formats{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;container-type:inline-size}
 .keys input{position:absolute;opacity:0;pointer-events:none}
 .keys input:checked+.key{font-weight:600;transform:translateY(3px)}
 .keys input:focus-visible+.key{outline:3px solid var(--accent);outline-offset:2px}
 .keys input:disabled+.key{opacity:.4;cursor:not-allowed}
-.keys.four .key{padding:12px 2px;font-size:14px}
+.keys.formats .key{padding:12px 2px;font-size:14px}
 
 /* LCD */
 .bezel{flex:1.6 1 360px;min-width:0;display:flex}
@@ -641,7 +642,7 @@ dialog[open] .tag.r{animation-delay:.15s}
 @media(max-width:355px){
   .top,.plate{padding-inline:14px}
   .top .vent{display:none}
-  .keys.four .key{font-size:12px}
+  .keys.formats .key{font-size:12px}
   .stops label,.ro-c{font-size:11px}
   .lcd-top,.lcd-foot{letter-spacing:0;font-size:11px}
 }
@@ -659,9 +660,9 @@ dialog[open] .tag.r{animation-delay:.15s}
 }
 .key::after{content:"";position:absolute;inset:100% 0 auto;height:var(--drop)}
 .hopper .key-big{--drop:7px;--thick:8px;min-height:55px;margin-bottom:6px;padding:12px 14px 13px;font-size:17px}
-.keys.four .key{padding:10px 1px 11px;min-height:46px}
+.keys.formats .key{padding:10px 1px 11px;min-height:46px;white-space:nowrap;font-size:clamp(11px,4.75cqi,14px)}
 @media (min-width:1121px) and (max-width:1320px){
-  .keys.four .key{font-size:13px}
+  .keys.formats .key{font-size:clamp(11px,4.75cqi,13px)}
   .panel{padding-inline:16px}
 }
 .keys input:checked+.key{--drop:2px;--thick:3px}
@@ -876,10 +877,11 @@ dialog[open] .tag.r{animation-delay:.15s}
         </div>
         <div class="fmt">
           <span id="fmLabel">Image format</span>
-          <div class="keys four" role="radiogroup" aria-labelledby="fmLabel">
+          <div class="keys formats" role="radiogroup" aria-labelledby="fmLabel">
             <input type="radio" name="format" id="fm-same" value="same" checked><label class="key" for="fm-same">Same</label>
             <input type="radio" name="format" id="fm-jpg" value="image/jpeg"><label class="key" for="fm-jpg" title="Transparent areas become white">JPG</label>
             <input type="radio" name="format" id="fm-webp" value="image/webp"><label class="key" for="fm-webp">WebP</label>
+            <input type="radio" name="format" id="fm-avif" value="image/avif"><label class="key" for="fm-avif">AVIF</label>
             <input type="radio" name="format" id="fm-png" value="image/png"><label class="key" for="fm-png" title="Lossless PNG with transparency">PNG</label>
           </div>
         </div>
@@ -925,7 +927,7 @@ dialog[open] .tag.r{animation-delay:.15s}
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m12 12 9-9"/></svg>Targets</h3>
         <p>Set a target for each file, from 500 KB to 10 MB, or enter a custom size. If a file can’t fit, its receipt shows the smallest result Scrunch found.</p>
       </div>
-      <div id="images"><h3 data-kind="image">Photos</h3><p>Compare fine details at up to 8× zoom. JPG uses a white background. PNG and WebP preserve transparency. Re-encoded photos omit location tags.</p></div>
+      <div id="images"><h3 data-kind="image">Photos</h3><p>Open HEIC photos and save them as JPG, PNG, WebP or AVIF. Compare details at up to 8× zoom. Re-encoded photos omit location tags.</p></div>
       <div id="pdfs"><h3 data-kind="pdf">PDFs</h3><p>Compare PDF pages before and after compression. Scrunch compresses embedded photos and page data while keeping selectable text intact.</p></div>
       <div id="videos"><h3 data-kind="video">Videos</h3><p>Preview the original video and compressed MP4. Scrunch keeps the original if it’s smaller or conversion would drop the audio.</p></div>
       <div>
@@ -940,15 +942,19 @@ dialog[open] .tag.r{animation-delay:.15s}
     <div class="questions">
       <details>
         <summary>Where do my files go?</summary>
-        <p>Your files stay in this tab. Scrunch never uploads them. Clearing the tray, reloading or closing the tab removes the queue. The browser can remember your sound preference and total savings. The hosted site uses Vercel Web Analytics for page visits.</p>
+        <p>Your files stay in this tab. Scrunch never uploads them. Clearing the tray, reloading or closing the tab removes the queue. Your browser remembers compression settings, sound and total savings.</p>
+      </details>
+      <details>
+        <summary>What does Scrunch count?</summary>
+        <p>The hosted app uses Vercel Web Analytics for page visits and anonymous usage counts. It reports file types, batch size ranges and approximate savings. File names, contents and exact sizes stay on your device.</p>
       </details>
       <details>
         <summary>Can I compress a PDF to 2 MB?</summary>
         <p>The Portfolio preset targets 2 MB per file. PDFs with large photos often shrink more than text-only documents. An “Over target” receipt means the result still exceeds the limit.</p>
       </details>
       <details>
-        <summary>When should I use JPG, PNG or WebP?</summary>
-        <p>JPG works well for photos. PNG keeps crisp edges on screenshots and diagrams. WebP is useful for smaller website images with transparency. Converting formats can make a file larger.</p>
+        <summary>Which image format should I use?</summary>
+        <p>JPG works well for photos and uses white for transparent areas. PNG keeps crisp edges on screenshots. WebP and AVIF support transparency and can shrink web images. With “Same” selected, HEIC photos become JPGs. Converting formats can make a file larger.</p>
       </details>
       <details>
         <summary>Why did Scrunch keep the original?</summary>
@@ -988,7 +994,7 @@ dialog[open] .tag.r{animation-delay:.15s}
   </div>
 </footer>
 
-<input type="file" id="fileInput" accept="image/*,application/pdf,.pdf,video/*,.mov,.m4v,.mkv,.webm" multiple hidden>
+<input type="file" id="fileInput" accept="image/*,.heic,.heif,.avif,application/pdf,.pdf,video/*,.mov,.m4v,.mkv,.webm" multiple hidden>
 
 <dialog id="tune" aria-labelledby="tuneTitle">
   <form id="tuneForm">
@@ -1005,7 +1011,7 @@ dialog[open] .tag.r{animation-delay:.15s}
       <label class="custom-inner" id="localCustom">Quality <input id="localQuality" type="range" min="10" max="95" step="5"><output id="localValue" for="localQuality"></output></label>
       <div class="selectors per-file">
         <button class="toggle" type="button" id="localAuto" aria-pressed="false">Auto</button>
-        <label id="localFormatRow" class="dial">Image format<select id="localFormat"><option value="same">Same</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
+        <label id="localFormatRow" class="dial">Image format<select id="localFormat"><option value="same">Same</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/avif">AVIF</option><option value="image/png">PNG</option></select></label>
       </div>
       <div class="amount">
         <label class="dial">Target size<input id="amount" type="number" min="0.001" max="10485760" step="any" placeholder="No limit" inputmode="decimal"></label>
@@ -1446,7 +1452,7 @@ function installGlass(){
     el.addEventListener('pointercancel',reset);
   }
   const changes=new MutationObserver(schedule);
-  for(const el of [$('.tray-top'),$('.keys.four'),$('#compare'),$('#tune')]){
+  for(const el of [$('.tray-top'),$('.keys.formats'),$('#compare'),$('#tune')]){
     changes.observe(el,{attributes:true,subtree:true,attributeFilter:['disabled','open']});
   }
   // Time-based, reversible fade. Keep the last ray direction on exit so
@@ -1680,7 +1686,8 @@ function fmt(bytes){
   const unit=bytes>=1e9?1e9:bytes>=MBYTES?MBYTES:KB;
   return +(bytes/unit).toFixed(bytes<unit*10?2:1)+' '+(unit===KB?'KB':unit===MBYTES?'MB':'GB');
 }
-const EXT = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+const EXT = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
+const cleanBase = name => (name.replace(/\.[^.]+$/, '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}._-]+/gu, '-').replace(/-{2,}/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'file');
 const LEVELS = {
   light:{q:.86,max:null,pq:.8,pmax:2400,angle:-60,note:'Quality 86%, full size.'},
   balanced:{q:.74,max:2560,pq:.62,pmax:1800,angle:-20,note:'Quality 74%, photos up to 2560 px.'},
@@ -1724,10 +1731,10 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.how-intro,.how-grid div,.questions details,.foot').forEach(el=>enter.observe(el));
 }
 
-// ---------- sound: synthesized on the spot, muted until you turn it on ----------
+// ---------- sound: synthesized locally, respects the saved switch position ----------
 const sfx = (() => {
-  let ctx = null, master = null, noiseBuf = null, motorNodes = null, on = false;
-  try { on = localStorage.getItem('scrunch-sound') === 'on'; } catch (e) {}
+  let ctx = null, master = null, noiseBuf = null, motorNodes = null, on = true;
+  try { on = localStorage.getItem('scrunch-sound') !== 'off'; } catch (e) {}
   function ac(){
     if (!on) return null;
     if (!ctx) {
@@ -1808,6 +1815,8 @@ document.addEventListener('click', e => { if (e.target.closest('button.key, .car
 const probe = document.createElement('canvas'); probe.width = probe.height = 1;
 const canWebp = probe.toDataURL('image/webp').indexOf('data:image/webp') === 0;
 if (!canWebp) $('#fm-webp').disabled = true;
+const canAvifNative=probe.toDataURL('image/avif').startsWith('data:image/avif');
+const isHeic=type=>/^image\/hei[cf]$/i.test(type);
 
 // ---------- saving ----------
 let dlPromise = null;
@@ -1845,7 +1854,8 @@ function settings(options=state){
   return {q:c?custom/100:L.q,max:L.max,pq:c?custom/100:L.pq,pmax:L.pmax};
 }
 function outType(srcType,options=state){
-  return options.format==='same' ? srcType : options.format;
+  if(options.format!=='same') return options.format;
+  return isHeic(srcType) ? 'image/jpeg' : srcType;
 }
 // what the chosen level does to each kind of file
 const LEVEL_NAME = {light: 'Light', balanced: 'Balanced', max: 'Max', custom: 'Custom'};
@@ -1876,7 +1886,7 @@ function updateInfo(rolling=false){
   });
   // the format keys only matter for images
   const noImages = kinds.size > 0 && !kinds.has('image');
-  document.querySelector('.keys.four').classList.toggle('off', noImages);
+  document.querySelector('.keys.formats').classList.toggle('off', noImages);
   document.querySelectorAll('input[name=format]').forEach(x => { x.disabled = noImages || (x.value === 'image/webp' && !canWebp); });
 }
 function updateNotes(){
@@ -1904,7 +1914,27 @@ function revise(item){
   stopVideo(item);
   updateItem(item);
 }
+// Restore existing visitors' limits (formerly KB, and MB in early builds).
+const PREFS_KEY='scrunch-settings';
+function loadPrefs(){
+  try{
+    const p=JSON.parse(localStorage.getItem(PREFS_KEY));
+    if(!p || typeof p!=='object') return;
+    if(ORDER.includes(p.level)) state.level=p.level;
+    if(p.custom>=10 && p.custom<=95) state.custom=Math.round(+p.custom/5)*5;
+    const format=[...document.querySelectorAll('input[name=format]')].find(f=>!f.disabled && f.value===p.format);
+    if(format) state.format=format.value;
+    const bytes=p.target ?? (p.limit!=null ? p.limit*KB : p.pdfTarget*MBYTES);
+    if(Number.isSafeInteger(bytes) && bytes>=0 && bytes<=10485760*MBYTES) state.target=bytes;
+    state.auto=p.auto===true;
+    const preset=Object.hasOwn(presets,p.preset) && presetOptions(p.preset);
+    state.preset=preset && ['level','auto','target','format'].every(k=>state[k]===preset[k]) ? p.preset : 'manual';
+    $('#quality').value=state.custom;
+    $('#qualityOut').textContent=state.custom+'%';
+  }catch{ /* Local storage can be unavailable. */ }
+}
 function changed(imagesOnly=false,defer=false){
+  try{localStorage.setItem(PREFS_KEY,JSON.stringify(optionsFor()));}catch{}
   clearTimeout(qt); qt=0;
   updateNotes();
   if(!state.items.length) return;
@@ -2072,6 +2102,7 @@ window.addEventListener('paste', e => { if (e.clipboardData && e.clipboardData.f
 const imageTypes={jpg:'image/jpeg',jpeg:'image/jpeg',jfif:'image/jpeg',png:'image/png',apng:'image/png',webp:'image/webp',gif:'image/gif',avif:'image/avif',heic:'image/heic',heif:'image/heif',svg:'image/svg+xml'};
 function imageType(f){
   if(f.type==='image/jpg') return 'image/jpeg';
+  if(/\.hei[cf]$/i.test(f.name)) return 'image/heic';
   if(f.type.startsWith('image/')) return f.type;
   const ext=f.name.split('.').pop().toLowerCase();
   return Object.hasOwn(imageTypes,ext) ? imageTypes[ext] : '';
@@ -2102,6 +2133,13 @@ async function decode(file){
   if ('createImageBitmap' in window) {
     try { const b = await createImageBitmap(file, {imageOrientation: 'from-image'}); return {src: b, w: b.width, h: b.height}; } catch (e) {}
   }
+  if(isHeic(imageType(file))){
+    try{
+      const {heicTo}=await import('./vendor/heic/heic-to.js');
+      const bitmap=await heicTo({blob:file,type:'bitmap'});
+      return {src:bitmap,w:bitmap.width,h:bitmap.height};
+    }catch{ throw userErr('This HEIC photo couldn’t be opened.'); }
+  }
   return new Promise((res, rej) => {
     const img=new Image(), url=URL.createObjectURL(file);
     img.onload=()=>{ URL.revokeObjectURL(url); res({src:img,w:img.naturalWidth,h:img.naturalHeight}); };
@@ -2120,6 +2158,14 @@ async function drawToBlob(src,w,h,tw,th,type,q){
     ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
     if(type==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,tw,th); }
     ctx.drawImage(src,0,0,tw,th);
+    if(type==='image/avif' && !canAvifNative){
+      try{
+        const {default:encode}=await import('./vendor/avif/encode.js');
+        const data=await encode(ctx.getImageData(0,0,tw,th),{quality:Math.max(10,Math.round(q*85)),speed:7});
+        if(!data?.byteLength) throw new Error('Empty AVIF');
+        return new Blob([data],{type});
+      }catch{ throw userErr('AVIF encoding failed. Try WebP or JPG.'); }
+    }
     return await toBlob(c,type,q);
   }finally{ c.width=c.height=0; }
 }
@@ -2195,8 +2241,10 @@ async function scrunchImage(item,stale,options=state){
       Object.assign(item,{out:file,outName:file.name,kept:true,w,h,ow:w,oh:h,keptReason:'Already within target.'});
       return;
     }
-    const profile=options.auto?imageProfile(src,w,h):null;
-    const quality=profile?.quality ?? s.q, edge=profile?.edge || s.max || 16384;
+    const profile=(options.auto || options.level!=='custom') ? imageProfile(src,w,h) : null;
+    const graphic=profile?.name==='Graphics';
+    const quality=options.auto ? profile.quality : graphic ? Math.max(.9,s.q) : s.q;
+    const edge=(options.auto ? profile.edge : s.max) || 16384;
     const lossless=type==='image/png';
     let scale=Math.min(1,edge/Math.max(w,h),Math.sqrt(16e6/(w*h)));
     let best=null,attempts=0;
@@ -2233,9 +2281,9 @@ async function scrunchImage(item,stale,options=state){
     if(stale()) return;
     const {blob,tw,th,q}=best,kept=same && blob.size>=file.size;
     Object.assign(item,{out:kept?file:blob,kept,w,h,ow:kept?w:tw,oh:kept?h:th,
-      outName:kept?file.name:file.name.replace(/\.[^.]+$/,'')+'-scrunched.'+EXT[blob.type]});
-    if(profile || limit) item.decision=kept?'Original':[
-      profile?.name,lossless?'PNG':Math.round(q*100)+'%'
+      outName:kept?file.name:cleanBase(file.name)+'-scrunched.'+EXT[blob.type]});
+    if(options.auto || graphic || limit) item.decision=kept?'Original':[
+      options.auto || graphic ? profile?.name : '',lossless?'PNG':Math.round(q*100)+'%'
     ].filter(Boolean).join(' · ');
   }finally{ src.close?.(); }
 }
@@ -2488,7 +2536,7 @@ async function scrunchPdf(item, stale, options = state){
   if (stale()) return;
   if (!best) return keep(failure || (item.picsFailed ? 'Some images couldn’t be processed' : 'No smaller output'));
   item.out = new Blob([best.bytes], {type:'application/pdf'});
-  item.outName = item.file.name.replace(/\.[^.]+$/, '') + '-scrunched.pdf';
+  item.outName = cleanBase(item.file.name) + '-scrunched.pdf';
   item.kept = false; item.picsDone = best.qualities.length; item.picsFailed = best.failed;
   if (auto || target) {
     const lo = Math.min(...best.qualities), hi = Math.max(...best.qualities);
@@ -2683,7 +2731,7 @@ async function scrunchVideo(item,stale,options=state){
     const bps=dur ? blob.size*8/dur : 0;
     const speed=bps>=1e6 ? (bps/1e6).toFixed(1)+' Mbps' : Math.round(bps/1000)+' kbps';
     const decision=options.auto || options.target ? Math.min(ow,oh)+'p'+(bps ? ' · '+speed : '') : '';
-    Object.assign(item,{out:blob,outName:file.name.replace(/\.[^.]+$/,'')+'-scrunched.mp4',
+    Object.assign(item,{out:blob,outName:cleanBase(file.name)+'-scrunched.mp4',
       kept:false,w,h,ow,oh,dur,decision});
   } finally {
     item.conv=null; item.videoInput=null; input.dispose();
@@ -2709,6 +2757,24 @@ async function process(item, v){
   }
   item.ver = v; updateItem(item);
 }
+const baseTitle=document.title;
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) document.title=baseTitle; });
+// ---------- anonymous usage counts (Vercel Web Analytics custom events) ----------
+// Only rounded numbers go out: what kind of file, roughly how many, roughly how much was saved.
+// Never a file name, its contents, its exact size or anything about you.
+function bucket(n){ return n <= 1 ? '1' : n <= 5 ? '2–5' : n <= 20 ? '6–20' : '20+'; }
+function sizeBucket(b){ const mb = b / 1e6; return mb <= 0 ? 'none' : mb < 1 ? 'under 1 MB' : mb < 10 ? '1–10 MB' : mb < 100 ? '10–100 MB' : '100 MB+'; }
+function report(ran){
+  try {
+    const ok = ran.filter(i => i.status === 'done' && i.out);
+    if (!ok.length || typeof window.va !== 'function') return;
+    const kinds = {};
+    ok.forEach(i => { const k = i.kind === 'image' ? 'photo' : i.kind; kinds[k] = (kinds[k] || 0) + 1; });
+    Object.keys(kinds).forEach(k => window.va('event', { name: 'Squeezed', data: { kind: k, files: bucket(kinds[k]) } }));
+    const saved = ok.reduce((a, i) => a + Math.max(0, i.file.size - i.out.size), 0);
+    window.va('event', { name: 'Saved', data: { amount: sizeBucket(saved), files: bucket(ok.length) } });
+  } catch (e) {}
+}
 let run=0;
 function setMood(m){
   powered();
@@ -2725,10 +2791,12 @@ async function kick(){
   freshBatch=false;
   setMood('working'); sfx.motor(true); renderLcd(); renderTray();
   let it;
+  const ran=new Set();
   while(!qt && (it=state.items.find(pending))){
     current=it; tintFeed(it.kind); renderLcd();
     await process(it,it.request);
     if(id!==run) return;
+    if(isSettled(it)) ran.add(it);
     renderLcd();
     // Yield to paint between files without adding per-file delays to a batch.
     await sleep(0);
@@ -2740,6 +2808,7 @@ async function kick(){
   if(left>0) await sleep(left);
   if(id!==run) return;
   busy=false;
+  report([...ran].filter(i=>!i.discarded && isSettled(i)));
   if(qt){ sfx.motor(false); setMood(''); return; }
   if(state.items.some(pending)) return kick();
   freshBatch=false;
@@ -2840,6 +2909,7 @@ function renderLcd(final){
   setSegs(1);
   if (!done.length) { setHero('error'); $('#segs').hidden = false; st.textContent = 'Jammed'; big.textContent = 'Jammed'; sub.textContent=n===1?'Couldn’t process this file':'Couldn’t process these files'; return; }
   setHero('done');
+  if(final && document.hidden) document.title='✓ Done · '+done.length+(done.length===1?' file':' files')+' · Scrunch';
   const tin = done.reduce((a, i) => a + i.file.size, 0), tout = done.reduce((a, i) => a + i.out.size, 0), p = pct(tin, tout), diff = tin - tout;
   st.textContent = 'Done'; st.classList.add('ok');
   const badge = $('#lcdBadge');
@@ -3037,6 +3107,7 @@ function updateItem(item){
   if(item.override) parts.push('Per file');
   if(!failed && target) parts.push((over?'Over ':'Within ')+fmt(target));
   if(!failed && item.decision) parts.push(item.decision);
+  if(!failed && item.out.size>item.file.size) parts.push('Larger after conversion');
   plan.hidden=!parts.length;
   plan.textContent=parts.join(' · ');
   plan.classList.toggle('over',over);
@@ -3210,7 +3281,7 @@ $('#saveAll').onclick = async () => {
 };
 
 // ---------- compare and offline availability ----------
-const openCompare=createPreview({fmt,saveItem,flashSaved,resetSaved});
+const openCompare=createPreview({fmt,saveItem,flashSaved,resetSaved,decode,isHeic});
 const install=$('#install');
 let installRequest;
 window.addEventListener('beforeinstallprompt',e=>{
@@ -3230,6 +3301,7 @@ if('serviceWorker' in navigator && ['http:','https:'].includes(location.protocol
   }).catch(()=>{ $('#offline').textContent='Online only'; });
 }
 
+loadPrefs();
 updateNotes();
 renderLcd();
 renderTray();

@@ -1,6 +1,8 @@
 # Scrunch offline dependencies
 
-Each file below comes directly from its published npm package. The archives contain the upstream source and license information.
+The [AVIF encoder](avif/README.md) and [HEIC reader](heic/README.md) are bundled for local and offline use. Their directories contain version and license details.
+
+Each file in the table comes directly from its published npm package. The archives contain the upstream source and license information.
 
 | File | npm package | Path inside package | License |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 // Refresh the asset list and revision with node tools/update-offline.mjs.
 const PREFIX='scrunch-static-';
-const CACHE=PREFIX+'401105c767806e';
+const CACHE=PREFIX+'6707d5b83323e4';
 const assets=[
   "index.html",
   "controls.css",
@@ -11,6 +11,16 @@ const assets=[
   "apple-touch-icon.png",
   "icon-192.png",
   "icon-512.png",
+  "vendor/avif/codec/enc/avif_enc.js",
+  "vendor/avif/codec/enc/avif_enc.wasm",
+  "vendor/avif/codec/enc/avif_enc_mt.js",
+  "vendor/avif/codec/enc/avif_enc_mt.wasm",
+  "vendor/avif/codec/enc/avif_enc_mt.worker.mjs",
+  "vendor/avif/encode.js",
+  "vendor/avif/meta.js",
+  "vendor/avif/utils.js",
+  "vendor/avif/wasm-feature-detect.js",
+  "vendor/heic/heic-to.js",
   "vendor/jszip.min.js",
   "vendor/mediabunny.js",
   "vendor/outfit-latin-wght-normal.woff2",
