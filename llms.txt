@@ -1,0 +1,27 @@
+# Scrunch
+
+> Scrunch is a free, open-source browser app by Mohit Gupta that compresses photos, PDFs and videos on your device. It helps people prepare email attachments, web images, portfolios and messages without uploading their files or creating an account.
+
+### Workflow
+
+- Add a single file or a mixed batch. Choose a preset, let Auto adapt to each file, or adjust compression manually. Each result has its own settings.
+- A size target applies to each file. Scrunch flags results that exceed it. Check the final byte size before submitting a file to a service with a strict limit.
+- Compare photos and PDF pages, preview videos, then download individual results or a ZIP of successful exports. A result marked Kept exports the original file.
+
+### Formats and limits
+
+- Photos can export as JPG, PNG or WebP where supported. Re-encoded images are capped at about 16 megapixels. PNG and WebP support transparency. JPG uses a white background. Changing formats can produce a larger file. Original files retain their metadata.
+- Scrunch compresses eligible PDF page data and embedded images while preserving searchable text. It keeps originals when it detects digital signatures. Password-protected PDFs must be unlocked first.
+- Video compression requires compatible browser codecs and WebCodecs. Scrunch creates MP4 files and keeps the original if conversion would increase the size or drop audio.
+
+### Privacy and offline use
+
+The queue lives in the current tab. Clearing the tray, reloading or closing the tab removes the queued files. The browser can remember sound preferences and cumulative bytes saved. The hosted site uses Vercel Web Analytics for page visits. Once Scrunch shows Offline ready, cached app resources support offline use.
+
+## Product
+
+- [Use Scrunch](https://scrunch.guptamohit.com/)
+- [Compression guide and preset settings](https://scrunch.guptamohit.com/index.md)
+- [Features and privacy](https://scrunch.guptamohit.com/#how)
+- [Common questions](https://scrunch.guptamohit.com/#faq)
+- [Source code and MIT license](https://github.com/mohitgupta9994/scrunch)

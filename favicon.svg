@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Scrunch</title>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#19212e"/>
+      <stop offset=".075" stop-color="#414d61"/>
+      <stop offset=".145" stop-color="#121924"/>
+      <stop offset=".37" stop-color="#1e2431"/>
+      <stop offset=".73" stop-color="#0e121c"/>
+      <stop offset=".9" stop-color="#232c3b"/>
+      <stop offset="1" stop-color="#0b1016"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".16" y1="0" x2=".84" y2="1">
+      <stop stop-color="#f0fbff"/>
+      <stop offset=".27" stop-color="#a9bdd5"/>
+      <stop offset=".52" stop-color="#5e6e84"/>
+      <stop offset=".75" stop-color="#a6b2c2"/>
+      <stop offset="1" stop-color="#344151"/>
+    </linearGradient>
+    <linearGradient id="graphite" x1=".08" y1="0" x2=".87" y2="1">
+      <stop stop-color="#586477"/>
+      <stop offset=".21" stop-color="#3e495d"/>
+      <stop offset=".58" stop-color="#252d3d"/>
+      <stop offset=".88" stop-color="#171d27"/>
+      <stop offset="1" stop-color="#202532"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".14" cy="0" r=".92">
+      <stop stop-color="#ddf2ff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#a5c8f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chamfer" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#c8e4ff"/>
+      <stop offset=".24" stop-color="#627187"/>
+      <stop offset=".75" stop-color="#344357"/>
+      <stop offset="1" stop-color="#0b0f17"/>
+    </linearGradient>
+    <!-- Lowercase s from Unbounded 700. -->
+    <path id="s" d="M718 186Q718 120 678 75Q638 30 564 7Q490 -16 386 -16Q279 -16 198.5 10Q118 36 73 83Q28 130 25 192L232 192Q239 169 259.5 152.5Q280 136 314 127.5Q348 119 395 119Q456 119 487.5 131Q519 143 519 167Q519 186 495 195.5Q471 205 413 210L312 218Q211 225 151.5 248.5Q92 272 66 309.5Q40 347 40 395Q40 460 80.5 502.5Q121 545 193.5 566.5Q266 588 363 588Q459 588 534 563Q609 538 654 493.5Q699 449 706 389L499 389Q494 408 477 423.5Q460 439 430 449Q400 459 353 459Q298 459 269.5 447Q241 435 241 413Q241 396 258.5 386Q276 376 324 372L457 362Q556 356 613 333.5Q670 311 694 274Q718 237 718 186Z"/>
+  </defs>
+  <rect x="2" y="12" width="508" height="498" rx="114" fill="#0b0e15"/>
+  <rect x="5" y="14" width="502" height="486" rx="111" fill="url(#wall)"/>
+  <rect x="3" y="3" width="506" height="472" rx="111" fill="url(#rim)"/>
+  <rect x="10" y="10" width="492" height="456" rx="104" fill="url(#chamfer)"/>
+  <rect x="16" y="17" width="480" height="440" rx="98" fill="url(#graphite)"/>
+  <rect x="16" y="17" width="480" height="440" rx="98" fill="url(#light)"/>
+  <g transform="translate(70.25 382) scale(.5 -.5)">
+    <use href="#s" y="-28" fill="#060913" opacity=".34"/>
+    <use href="#s" y="-19" fill="#182135"/>
+    <use href="#s" y="-11" fill="#92a8c4"/>
+    <use href="#s" fill="#fff"/>
+  </g>
+</svg>

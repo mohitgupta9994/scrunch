@@ -1,51 +1,47 @@
 # Scrunch
 
-Shrink photos, PDFs and videos right in your browser. Nothing gets uploaded.
+[Scrunch](https://scrunch.guptamohit.com/) is a free, open-source image, PDF and video compressor that runs in your browser. It works offline and processes files on your device without an account or file uploads.
 
-Scrunch is a single web page that compresses files on your own device. Drop in a batch of images, PDFs and videos, pick how hard to squeeze, and save the smaller files. No account, no server, no copy kept anywhere. Once the page has loaded it keeps working with Wi‑Fi off.
+## Compress a batch
 
-## What it does
+Choose, drop or paste files. Start with **Email**, **Website**, **Portfolio** or **Messaging**. **Auto** adapts to each file. For manual control, choose Light, Balanced, Max or Custom.
 
-- **Photos** (JPG, PNG, WebP, HEIC in Safari): re-encoded at the quality you pick, large photos resized, location data removed. Save as the same format, JPG, WebP or PNG.
-- **PDFs:** the pictures inside are recompressed; text stays sharp and selectable.
-- **Videos** (MP4, MOV, WebM, MKV): re-encoded with the browser's built-in video hardware, saved as MP4, sound left untouched.
-- Four squeeze levels (Light, Balanced, Max, Custom), before/after compare for photos, save one file or everything as a .zip.
+A size target applies to **each file**. If Scrunch can’t meet it, the receipt shows the best result it found and marks it over target. Adjust one receipt independently, retry a failed file or download the results individually or as a ZIP.
 
-## How it works
+- **Images** — Compare fine details with split view, pan and zoom. Re-encoded images are capped at about 16 megapixels. JPG uses a white background. PNG and WebP support transparency. **Same** keeps the original if re-encoding would increase its size. Format conversions can produce larger files.
+- **PDFs** — Compare pages before and after compression. Scrunch compacts page data and eligible images while preserving selectable text. It keeps the original when it detects a signature or can’t verify a smaller copy. Unlock password-protected PDFs first.
+- **Videos** — Preview the result before saving. MP4 encoding requires WebCodecs and compatible browser codecs. Scrunch keeps the original if it’s smaller or conversion would lose audio.
 
-Everything runs client-side in plain HTML, CSS and JavaScript. There is no build step and no backend.
+## Privacy and offline use
 
-| Job | Done with |
-| --- | --- |
-| Images | Canvas API |
-| PDFs | [pdf-lib](https://github.com/Hopding/pdf-lib) |
-| Video | [Mediabunny](https://github.com/Vanilagy/mediabunny) on top of WebCodecs |
-| Zip download | [JSZip](https://github.com/Stuk/jszip) |
+The queue lives in the tab until you clear it, reload or close it. Original files retain their metadata. Local storage holds the sound preference and a running total of bytes saved on export. The hosted site uses Vercel Web Analytics for page visits.
 
-The libraries load from public CDNs (cdnjs and jsDelivr). Fonts are Unbounded and Outfit from Google Fonts.
+Open Scrunch online and wait for **Offline ready**. The service worker caches the app, fonts and [bundled libraries](vendor/README.md). You can then reopen Scrunch without a connection. **Install Scrunch** appears when the browser offers installation.
 
-The hosted version uses [Vercel Web Analytics](https://vercel.com/docs/analytics) to count page visits. It sets no cookies and never sees your files.
+## Run locally
 
-## Run it locally
+From the repository root, start a static server and open [localhost](http://localhost:8000/).
 
-It is one file. Open `index.html` in a browser, or serve the folder:
-
-```bash
-npx serve .
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 ## Deploy
 
-On Vercel: import the repository, choose the **Other** framework preset, leave the build command empty, and deploy. Any static host (Netlify, GitHub Pages, Cloudflare Pages) works the same way.
+After changing static assets, refresh the cache revision in `sw.js` with Node.js 22.14 or later.
 
-## Browser support
+```sh
+node tools/update-offline.mjs
+```
 
-Images and PDFs work in any modern browser. Video needs WebCodecs: recent Chrome, Edge and Safari.
+Serve these files together at the root of an HTTPS static host. Keep the directory structure intact.
 
-## Contributing
+- `index.html`, `controls.css`, `compare.js`, `sw.js`, `manifest.webmanifest` and the entire `vendor/` directory
+- `favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `scrunch-share.jpg`
+- [llms.txt](llms.txt) and the [Markdown guide](index.md) for AI assistants, [robots.txt](robots.txt) for crawlers and [sitemap.xml](sitemap.xml) for search engines
 
-Issues and pull requests are welcome. Fork it, change it, make it yours.
+For a different domain, update the absolute URLs in the page metadata and public discovery files before refreshing the cache.
 
 ## License
 
-[MIT](LICENSE) © 2026 Mohit Gupta, [guptamohit.com](https://guptamohit.com), [LinkedIn](https://www.linkedin.com/in/mohit9994)
+[MIT](LICENSE) © 2026 [Mohit Gupta](https://guptamohit.com) · [LinkedIn](https://www.linkedin.com/in/mohit9994)
