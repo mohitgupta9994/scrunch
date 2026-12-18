@@ -36,7 +36,7 @@
 :is(.toggle,.preview-tools button,#install):enabled:hover{filter:brightness(1.15)}
 :is(.toggle,.preview-tools button,#install):active{transform:translateY(2px)}
 .meter,.availability,.availability>span{display:flex;align-items:center}
-.meter{gap:9px}
+.meter{flex-wrap:wrap;justify-content:flex-end;gap:2px 9px}
 .meter b{font:600 13px var(--mono);color:var(--accent);white-space:nowrap;letter-spacing:0}
 .how{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(36px,6vw,90px)}
 .how h2{font-size:clamp(28px,3.15vw,46px)}
@@ -63,7 +63,7 @@
 .tk-body:has(.tk-plan:not([hidden])) .tk-sizes{padding-top:12px}
 @container(max-width:270px){.tk-head{gap:4px;padding-inline:10px 6px}.tk-fact{font-size:10px}}
 @media(max-width:900px){.how{grid-template-columns:1fr;gap:32px}.how .storage-note{max-width:58ch}}
-@media(max-width:620px){.plate{gap:5px;justify-content:space-between;padding-inline:8px}.plate .grille,.plate .plate-txt{display:none}}
+@media(max-width:620px){.plate{gap:5px;justify-content:space-between}.plate .grille,.plate .plate-txt{display:none}}
 @media(max-width:370px),(min-width:701px) and (max-width:760px),(min-width:1121px) and (max-width:1220px){
   .dial select{font-size:13px;padding-left:7px;padding-right:18px}
   .dial:has(select)::after{right:8px}

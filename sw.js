@@ -1,6 +1,6 @@
 // Refresh the asset list and revision with node tools/update-offline.mjs.
 const PREFIX='scrunch-static-';
-const CACHE=PREFIX+'62020bdd815de2';
+const CACHE=PREFIX+'e9c5356cdc0960';
 const assets=[
   "index.html",
   "controls.css",
