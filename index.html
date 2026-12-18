@@ -135,7 +135,7 @@ h1,h2,h3,p{margin:0}
 @keyframes signal{from{opacity:.12;transform:translateY(7px)}}
 @keyframes prime{from{transform:translateY(86px) rotate(1deg)}}
 
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:0 10px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .top h1{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.05em;text-shadow:0 1px 0 #8da7c8,0 2px 0 #24314a,1px 4px 6px #080915bb}
 .vent{position:relative;display:flex;gap:5px;margin-right:auto}
 .vent i{width:5px;height:18px;border-radius:3px;background:#0b0e11;box-shadow:inset 0 2px 3px black,0 1px 1px #fff6}
@@ -196,8 +196,9 @@ h1,h2,h3,p{margin:0}
 .bezel .screw{width:6px;height:6px;background:radial-gradient(circle at 35% 30%,#9A9DA3,#2B2C30 80%);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .bezel .screw::after{left:1px;right:1px;height:1px;margin-top:-.5px;background:rgba(0,0,0,.45)}
 .bezel .screw.tl{left:9px;top:9px}.bezel .screw.tr{right:9px;top:9px}.bezel .screw.bl{left:9px;bottom:9px}.bezel .screw.br{right:9px;bottom:9px}
-/* Measure the plate inset from the case edge, beyond the screw rims. */
-.plate{display:flex;align-items:center;gap:12px;padding-inline:calc(40px - var(--case-pad));font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+/* The header and plate share the same clearance from the corner screws. */
+.top,.plate{padding-inline:calc(40px - var(--case-pad))}
+.plate{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
 .plate-tag{padding:3px 9px;border-radius:5px;box-shadow:inset 0 1px 2px rgba(0,0,0,.28),0 1px 0 var(--body-hi)}
 .plate-txt{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .grille{flex:none;margin-left:auto;margin-right:12px;width:64px;height:14px;border-radius:3px;background:var(--mesh),#343b45;box-shadow:inset 0 1px 4px #030608,0 1px #fff2}
@@ -296,7 +297,7 @@ h1,h2,h3,p{margin:0}
 .lcd-badge{flex:none;width:96px;height:96px;margin-right:2px;border-radius:50%;background:var(--lcd-ink);color:var(--lcd);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-6deg);text-shadow:none}
 .lcd-badge b{font-family:var(--display);font-weight:800;font-size:22px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .lcd-badge span{font-size:14px;font-weight:600;margin-top:4px;color:var(--lcd)}
-.lcd-badge.wide b{font-size:14px}
+.lcd-badge.wide b{font:700 min(15px,calc(96px / var(--digits))) / 1 var(--mono)}
 .lcd-badge.pop{animation:badgeIn .35s var(--detent) .18s backwards}
 @keyframes badgeIn{from{transform:rotate(-13deg) scale(.82);opacity:0}}
 .lcd-bars:not([hidden]) i{transform-origin:left;animation:meter .48s var(--settle) backwards}
@@ -390,7 +391,7 @@ h1,h2,h3,p{margin:0}
 .custom.show{grid-template-rows:1fr;opacity:1;visibility:visible;margin-top:0;transition-delay:0s,0s,.09s,0s}
 .custom-inner{display:flex;align-items:center;gap:12px;min-height:0;overflow:hidden}
 .custom-inner label{padding:8px 0}
-.custom-inner input{margin:4px}
+.custom-inner input{margin:6px}
 .custom input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
 .custom output{font-family:var(--display);font-weight:600;font-size:14px;min-width:3.6ch;text-align:right}
 .note{font-size:13px;color:var(--soft)}
@@ -400,6 +401,7 @@ h1,h2,h3,p{margin:0}
 /* output tray */
 .tray{background:var(--grain,none),linear-gradient(175deg,#171c23,#0b0e12);border-radius:13px;padding:18px 20px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden;box-shadow:var(--socket)}
 .tray-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px}
+.tray-actions{display:flex;gap:inherit;align-items:center}
 .tray-top h2{font-family:var(--display);font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:600;color:var(--well-ink);margin-right:auto}
 .tray-total{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;height:48px;margin-right:6px;line-height:1.15}
 .tray-total span{font:11px var(--mono);text-transform:uppercase;color:var(--well-soft)}
@@ -450,7 +452,7 @@ h1,h2,h3,p{margin:0}
 .tk-head svg{flex:none;color:var(--ink-print)}
 .tk-kind{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
 .tk-fact{
-  margin-left:auto;white-space:nowrap;
+  margin-left:auto;text-align:right;overflow-wrap:anywhere;
   font:700 12px/1.1 var(--mono);letter-spacing:.025em;font-variant-numeric:tabular-nums;
   color:var(--ink-print);mix-blend-mode:multiply
 }
@@ -460,20 +462,22 @@ h1,h2,h3,p{margin:0}
 .card-x:active{transform:scale(.9)}
 .card-x:hover{background:rgba(35,36,40,.12)}
 .tk-body{position:relative;flex:1;padding:14px 16px 17px;display:flex;flex-direction:column;gap:5px}
-.card-name{font-size:17px;font-weight:600;line-height:1.3;padding-right:70px;overflow:hidden;text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.tk-meta{font-size:12px;color:#4b473f;padding-right:70px;line-height:1.35;text-wrap:balance;font-family:var(--mono)}
+/* Keep full-width ink below the 58px stamp, even on a one-line receipt. */
+.tk-description{display:flex;flex-direction:column;gap:5px;min-height:61px;padding-right:70px}
+.card-name{font-size:17px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tk-meta{font-size:12px;color:#4b473f;line-height:1.35;text-wrap:balance;font-family:var(--mono)}
 .tk-dims{display:flex;align-items:center;margin-top:4px}
 .tk-dims svg{flex:none;display:block}
 .tk-dims .d{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .tk-dims b{font-size:13px;font-weight:700;color:var(--ink-print);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tk-dims s{font-size:12px;color:#58554f;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tk-dims .dtag{font-size:11px;font-weight:700;color:#58554f;margin-left:5px}
-.tk-sizes{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:24px}
+.tk-sizes{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
 .tk-new{font-family:var(--display);font-weight:700;font-size:clamp(18px,8cqi,26px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
 .tk-new.flat{font-size:20px;color:#58554f}
 .tk-old{font-size:14px;color:#58554f}
 .tk-stamp{position:absolute;top:15px;right:12px;width:58px;height:58px;border-radius:50%;border:3px solid var(--stamp);box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 4px var(--stamp);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:16px;color:var(--stamp);transform:rotate(var(--r,-10deg));letter-spacing:-.06em;mix-blend-mode:multiply}
-.tk-stamp.flat{border-color:#77746c;box-shadow:none;color:#514e48;font-size:14px;border-style:dashed}
+.tk-stamp.flat{border-color:#77746c;box-shadow:none;color:#514e48;font-size:min(14px,calc(80px / var(--digits)));border-style:dashed}
 .tk-perf{position:relative;height:0;border-top:1px dashed #8f8879;margin:0 14px}
 .tk-perf::before,.tk-perf::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--well)}
 .tk-perf::before{left:-24px}.tk-perf::after{right:-24px}
@@ -500,7 +504,6 @@ h1,h2,h3,p{margin:0}
   .tk-stub button{padding-inline:9px;font-size:13px}
   .tk-saved b{font-size:13px}
   .tk-dims b,.tk-dims s{white-space:normal;font-size:11px}
-  .tk-head{gap:6px;padding-left:9px}
 }
 
 .tk-stub button.tk-cmp svg{width:20px;height:20px;transition:transform .28s var(--detent)}
@@ -597,9 +600,8 @@ dialog[open] .tag.r{animation-delay:.15s}
 .stage img{display:block;max-width:100%;max-height:min(62vh,640px);object-fit:contain;user-select:none;-webkit-user-drag:none}
 .frame .after{position:absolute;inset:0;width:100%;height:100%;max-height:none;clip-path:inset(0 0 0 var(--pos,50%))}
 .frame .divider{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--accent);transform:translateX(-50%);pointer-events:none;box-shadow:0 0 9px var(--accent)}
-.tag{position:absolute;top:12px;background:#101214ed;color:var(--lcd-ink);border-radius:4px;padding:6px 8px;font-size:clamp(10px,2.5vw,13px);font-weight:500;font-family:var(--mono);box-shadow:var(--socket)}
-.tag.l{left:12px}.tag.r{right:12px}
-.dlg-foot{padding:14px 18px 18px}
+.tag{background:#101214ed;color:var(--lcd-ink);border-radius:4px;padding:6px 8px;font-size:clamp(10px,2.5vw,13px);font-weight:500;font-family:var(--mono);box-shadow:var(--socket)}
+.dlg-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px 14px}
 .dlg-foot input{width:100%;accent-color:var(--accent)}
 .dlg-foot p{margin-top:6px;font-size:13px;color:var(--soft)}
 
@@ -629,7 +631,6 @@ dialog[open] .tag.r{animation-delay:.15s}
 .tk-new,.lcd-big,.tray-total b{font-variant-numeric:tabular-nums}
 .ro-c{white-space:normal;line-height:1.25}
 @media(max-width:920px){
-  .top{padding-inline:20px}
   .ro{padding-inline:7px}
 }
 @media(max-width:620px){
@@ -641,7 +642,6 @@ dialog[open] .tag.r{animation-delay:.15s}
   .ro-c{font-size:11px}
 }
 @media(max-width:355px){
-  .top{padding-inline:14px}
   .top .vent{display:none}
   .keys.formats .key{font-size:12px}
   .stops label,.ro-c{font-size:11px}
@@ -725,7 +725,7 @@ dialog[open] .tag.r{animation-delay:.15s}
   .top h1{font-size:clamp(23px,7.5vw,28px)}
   .machine>.screw{width:8px;height:8px}
   .machine>.screw.tl{left:12px;top:12px}.machine>.screw.tr{right:12px;top:12px}.machine>.screw.bl{left:12px;bottom:14px}.machine>.screw.br{right:12px;bottom:14px}
-  .plate{padding-inline:18px}
+  .top,.plate{padding-inline:18px}
 }
 /* ---------- small screens ---------- */
 @container (max-width:400px){
@@ -738,17 +738,18 @@ dialog[open] .tag.r{animation-delay:.15s}
   .lcd-sub{white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 }
 @media (max-width:560px){
-  .top{gap:10px 12px;padding-inline:13px}
-  .tray-top{gap:12px 10px}
-  .tray-top h2{flex:1 0 44%}
-  .tray-total{margin:0}
-  .tray-total b{font-size:16px}
-  .tray-top h2:has(+ [hidden]){flex-basis:100%}
-  .tray-top .key-dim{flex:1 1 25%}
-  .tray-top .key-go{flex:2 1 50%}
-  .tray-top .key-dim,.tray-top .key-go{white-space:nowrap;padding-inline:12px}
+  .top{gap:10px 12px}
   .lcd{padding:14px 16px}
   .ro{padding:8px 7px 9px}
+}
+@media (max-width:650px){
+  .tray-top{gap:12px 10px}
+  .tray-total{margin:0}
+  .tray-total b{font-size:16px}
+  .tray-actions{flex-basis:100%}
+  .tray-actions .key-dim{flex:1}
+  .tray-actions .key-go{flex:2}
+  .tray-actions .key{white-space:nowrap;padding-inline:12px}
 }
 @media (max-width:380px){
   .tray-top .key-dim,.tray-top .key-go{font-size:14px;padding-inline:6px}
@@ -893,8 +894,10 @@ dialog[open] .tag.r{animation-delay:.15s}
       <div class="tray-top">
         <h2>Output tray</h2>
         <div class="tray-total" id="trayTotal" hidden><span>Total saved</span><b id="trayTotalVal"></b></div>
-        <button class="key key-dim" type="button" id="clearAll" disabled>Clear</button>
-        <button class="key key-go" type="button" id="saveAll" disabled><span>Save all as .zip</span></button>
+        <div class="tray-actions">
+          <button class="key key-dim" type="button" id="clearAll" disabled>Clear</button>
+          <button class="key key-go" type="button" id="saveAll" disabled><span>Save all as .zip</span></button>
+        </div>
       </div>
       <div class="slot"><i class="roller" aria-hidden="true"></i></div>
       <div class="cards" id="cards"></div>
@@ -1057,12 +1060,12 @@ dialog[open] .tag.r{animation-delay:.15s}
       <div class="preview-layer after" id="afterLayer"></div>
       <div class="divider"></div>
     </div>
-    <span class="tag l" id="tagL"></span>
-    <span class="tag r" id="tagR"></span>
     <video id="movie" playsinline controls preload="metadata" hidden></video>
     <p id="previewStatus" role="status" hidden></p>
   </div>
   <div class="dlg-foot" id="comparisonBar">
+    <span class="tag l" id="tagL"></span>
+    <span class="tag r" id="tagR"></span>
     <label class="sr" for="cmpRange">Comparison position</label>
     <input type="range" id="cmpRange" min="0" max="100" value="50">
   </div>
@@ -2906,9 +2909,11 @@ function renderLcd(final){
   if(!failed) st.classList.add('ok');
   const badge = $('#lcdBadge');
   badge.hidden = false;
-  $('#lcdPct').textContent=percentLabel(p);
+  const percent=percentLabel(p);
+  $('#lcdPct').textContent=percent;
+  badge.style.setProperty('--digits',percent.length);
   $('#lcdPctLabel').textContent=p>0?'smaller':p<0?'larger':'same size';
-  badge.classList.toggle('wide',percentLabel(p).length>4);
+  badge.classList.toggle('wide',percent.length>4);
   $('#barInV').textContent = fmt(tin); $('#barOutV').textContent = fmt(tout);
   $('#barOut').style.width = Math.max(2, Math.min(100, tout / tin * 100)) + '%';
   let summary;
@@ -3041,7 +3046,7 @@ function updateItem(item){
     const el = document.createElement('article'); el.className = 'card k-' + item.kind; el.dataset.id = item.id;
     el.style.setProperty('--r', (((item.id * 47) % 23) - 11) + 'deg');
     el.innerHTML = '<header class="tk-head">' + KIND_ICON[item.kind] + '<span class="tk-kind"></span><span class="tk-fact"></span><button class="tk-adjust" type="button" data-act="adjust" title="File settings">' + TUNE_ICON + '</button><button class="card-x"  type="button" data-act="remove">✕</button></header>'
-      + '<div class="tk-body"><p class="card-name"></p><p class="tk-meta"></p><p class="tk-plan" hidden></p><div class="tk-sizes"><span class="tk-new"></span><s class="tk-old"></s></div><p class="tk-stamp"></p></div>'
+      + '<div class="tk-body"><div class="tk-description"><p class="card-name"></p><p class="tk-meta"></p></div><p class="tk-plan" hidden></p><div class="tk-sizes"><span class="tk-new"></span><s class="tk-old"></s></div><p class="tk-stamp"></p></div>'
       + '<div class="tk-perf" aria-hidden="true"></div>'
       + '<div class="tk-stub card-acts"><p class="tk-saved"><span>You saved</span><b></b></p>'
       + '<button type="button" class="tk-cmp" data-act="compare" aria-label="Compare before and after" title="Compare before and after">' + CMP_ICON + '</button>'
@@ -3116,6 +3121,7 @@ function updateItem(item){
   plan.title=target?target.toLocaleString()+' bytes per file':'';
   stamp.textContent=stampText; stamp.setAttribute('aria-label',stampLabel);
   stamp.className='tk-stamp'+(flat?' flat':'');
+  stamp.style.setProperty('--digits',stampText.length);
   const delay=fresh ? printTicket(el) : 60;
   if(!fresh){ reveal(nw); reveal(saved,40); renderTray(); }
   play(stamp,[
