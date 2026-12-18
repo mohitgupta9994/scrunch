@@ -1,13 +1,15 @@
 // Refresh the asset list and revision with node tools/update-offline.mjs.
 const PREFIX='scrunch-static-';
-const CACHE=PREFIX+'6707d5b83323e4';
+const CACHE=PREFIX+'62020bdd815de2';
 const assets=[
   "index.html",
   "controls.css",
   "compare.js",
+  "visits.js",
   "manifest.webmanifest",
   "favicon.svg",
   "favicon.png",
+  "favicon-48.png",
   "apple-touch-icon.png",
   "icon-192.png",
   "icon-512.png",

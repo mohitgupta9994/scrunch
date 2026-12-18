@@ -28,9 +28,10 @@
 <meta name="twitter:description" content="Compress photos, PDFs and videos in your browser. No uploads or sign-up.">
 <meta name="twitter:image" content="https://scrunch.guptamohit.com/scrunch-share.jpg?v=3">
 <meta name="twitter:image:alt" content="The Scrunch file compressor with a paper receipt and glass controls. Smaller files. Nothing uploaded.">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=3">
-<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=4">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=4">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,12 +74,10 @@
   ]
 }
 </script>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=4">
 <script defer src="vendor/jszip.min.js"></script>
 <script defer src="vendor/pdf-lib.min.js"></script>
-<!-- Vercel Web Analytics: page views and aggregate usage by kind, count range and savings range. -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="visits.js"></script>
 <style>
 :root{
   /* Graphite chassis, opal glass, ice-blue phosphor and ticket stock */
@@ -604,6 +603,7 @@ dialog[open] .tag.r{animation-delay:.15s}
 .dlg-foot p{margin-top:6px;font-size:13px;color:var(--soft)}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#09121e;color:var(--lcd-ink);padding:10px 18px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .31s var(--settle);z-index:10;box-shadow:var(--rim);font-family:var(--mono)}
+.toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* Machined housings and key travel */
@@ -916,7 +916,7 @@ dialog[open] .tag.r{animation-delay:.15s}
         <span id="offline" role="status">On-device processing</span>
         <button type="button" id="install" hidden>Install Scrunch</button>
       </div>
-      <p class="storage-note">Lifetime savings count the space saved when you export. Only the total is stored in this browser.</p>
+      <p class="storage-note">Lifetime savings count the space saved when you start a download. This browser remembers only the total.</p>
     </div>
     <div class="how-grid">
       <div>
@@ -944,9 +944,12 @@ dialog[open] .tag.r{animation-delay:.15s}
         <summary>Where do my files go?</summary>
         <p>Your files stay in this tab. Scrunch never uploads them. Clearing the tray, reloading or closing the tab removes the queue. Your browser remembers compression settings, sound and total savings.</p>
       </details>
-      <details>
+      <details id="privacy">
         <summary>What does Scrunch count?</summary>
-        <p>The hosted app uses Vercel Web Analytics for page visits and anonymous usage counts. It reports file types, batch size ranges and approximate savings. File names, contents and exact sizes stay on your device.</p>
+        <p>Vercel Web Analytics counts visits, file types, batch size ranges and approximate savings. File names, previews, contents and exact sizes stay on your device.</p>
+        <p>Before analytics loads, Scrunch checks whether your network is excluded. It uses the IP address on the request without saving it in the app.</p>
+        <label class="visit-choice"><input id="excludeVisits" type="checkbox">Exclude this browser from analytics</label>
+        <p id="visitStatus" role="status" hidden></p>
       </details>
       <details>
         <summary>Can I compress a PDF to 2 MB?</summary>
@@ -1818,30 +1821,13 @@ if (!canWebp) $('#fm-webp').disabled = true;
 const canAvifNative=probe.toDataURL('image/avif').startsWith('data:image/avif');
 const isHeic=type=>/^image\/hei[cf]$/i.test(type);
 
-// ---------- saving ----------
-let dlPromise = null;
-function getDownloads(){
-  if (!dlPromise) {
-    dlPromise = Promise.resolve(null); // on the open web, files save as normal browser downloads
-  }
-  return dlPromise;
-}
-getDownloads();
+// Browsers expose the download request, not the final write to disk.
 async function saveBlob(blob, filename){
-  const dl = await getDownloads();
-  if (dl) {
-    try { await dl.save({filename, data: blob}); toast('Saved ' + filename); return true; }
-    catch (e) {
-      const c = e && e.code;
-      if (c === 'declined') return false;
-      if (c === 'rate_limited') { toast('Finish the save that’s already open first'); return false; }
-      if (c === 'too_large') { toast('That file is too large to save here'); return false; }
-    }
-  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = filename;
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  toast('Download requested');
   return true;
 }
 
@@ -2898,7 +2884,7 @@ function renderLcd(final){
   big.classList.toggle('idle', !n && !busy);
   if (!n && !busy) { setHero('idle'); st.textContent = 'SC-1 / Local'; big.textContent = 'Ready'; sub.textContent = 'Waiting for files'; setSegs(0); return; }
   const settled = state.items.filter(isSettled), done = settled.filter(i => i.status === 'done');
-  if (busy) {
+  if (busy || qt) {
     setHero('busy');
     st.textContent = 'Scrunching';
     big.textContent = settled.length + '/' + n;
@@ -2907,11 +2893,16 @@ function renderLcd(final){
     return;
   }
   setSegs(1);
-  if (!done.length) { setHero('error'); $('#segs').hidden = false; st.textContent = 'Jammed'; big.textContent = 'Jammed'; sub.textContent=n===1?'Couldn’t process this file':'Couldn’t process these files'; return; }
+  const failed = n - done.length;
+  if(final && document.hidden){
+    const result=failed ? done.length+' ready · '+failed+' failed' : '✓ Done · '+done.length+(done.length===1?' file':' files');
+    document.title=result+' · Scrunch';
+  }
+  if (!done.length) { setHero('error'); $('#segs').hidden = false; st.textContent = failed+' failed'; big.textContent = 'Jammed'; sub.textContent=n===1?'Couldn’t process this file':'Couldn’t process these files'; return; }
   setHero('done');
-  if(final && document.hidden) document.title='✓ Done · '+done.length+(done.length===1?' file':' files')+' · Scrunch';
   const tin = done.reduce((a, i) => a + i.file.size, 0), tout = done.reduce((a, i) => a + i.out.size, 0), p = pct(tin, tout), diff = tin - tout;
-  st.textContent = 'Done'; st.classList.add('ok');
+  st.textContent = failed ? done.length+' ready' : 'Done';
+  if(!failed) st.classList.add('ok');
   const badge = $('#lcdBadge');
   badge.hidden = false;
   $('#lcdPct').textContent=percentLabel(p);
@@ -2919,11 +2910,18 @@ function renderLcd(final){
   badge.classList.toggle('wide',percentLabel(p).length>4);
   $('#barInV').textContent = fmt(tin); $('#barOutV').textContent = fmt(tout);
   $('#barOut').style.width = Math.max(2, Math.min(100, tout / tin * 100)) + '%';
+  let summary;
   if (p > 0) {
-    sub.textContent=done.length<n ? 'saved · '+(n-done.length)+' failed' : done.length===1 ? 'saved on this file' : 'saved across '+done.length+' files';
+    summary=failed ? 'saved' : done.length===1 ? 'saved on this file' : 'saved across '+done.length+' files';
     if (final) countTo(big,diff,590); else big.textContent = fmt(diff);
-  } else if (p < 0) { big.classList.add('growth'); big.textContent = '+' + fmt(-diff); sub.textContent='larger after conversion'; }
-  else { big.textContent = '0 KB'; sub.textContent=done.every(i=>i.kept) ? (done.length===1?'original kept':'originals kept') : 'no change in size'; }
+  } else if (p < 0) {
+    big.classList.add('growth'); big.textContent = '+' + fmt(-diff);
+    summary=failed ? 'larger' : 'larger after conversion';
+  } else {
+    big.textContent = '0 KB';
+    summary=done.every(i=>i.kept) ? (done.length===1?'original kept':'originals kept') : failed ? 'no change' : 'no change in size';
+  }
+  sub.textContent=failed ? summary+' · '+failed+'\u00a0failed' : summary;
   badge.classList.toggle('pop',!!final);
 }
 
@@ -3048,8 +3046,11 @@ function updateItem(item){
       + '<button type="button" class="tk-cmp" data-act="compare" aria-label="Compare before and after" title="Compare before and after">' + CMP_ICON + '</button>'
       + '<button type="button" data-act="save"><span>Save</span></button></div>';
     el.querySelector('.tk-kind').textContent = KIND_LABEL[item.kind];
-    el.querySelector('.card-name').textContent = item.file.name;
-    el.querySelector('.card-name').title = item.file.name;
+    const name=el.querySelector('.card-name');
+    name.id='card-name-'+item.id;
+    name.textContent=name.title=item.file.name;
+    el.setAttribute('aria-labelledby',name.id);
+    el.querySelectorAll('.card-acts button').forEach(button=>button.setAttribute('aria-describedby',name.id));
     el.querySelector('.tk-adjust').setAttribute('aria-label','Settings for '+item.file.name);
     el.querySelector('.card-x').setAttribute('aria-label', 'Remove ' + item.file.name);
     item.el = el;
@@ -3151,7 +3152,10 @@ function renderTray(){
   $('#trayEmpty').textContent=n?'Preparing files…':'No files processed yet.';
   $('#clearAll').disabled = !n;
   const go=$('#saveAll');
-  const label=zipping ? 'Zipping…' : (busy || qt ? n : done.length)>1 ? 'Save all as .zip' : 'Save file';
+  const count=busy || qt ? n : done.length;
+  let label=count>1 ? 'Save all as .zip' : 'Save file';
+  if(count>0 && count<n) label=count===1 ? 'Save 1 file' : 'Save '+count+' as .zip';
+  if(zipping) label='Zipping…';
   const text=go.querySelector('span');
   if(text.textContent!==label){ if(!go.disabled) reveal(text); text.textContent=label; }
   go.disabled=busy || !!qt || !done.length || zipping;
@@ -3221,7 +3225,6 @@ function resetSaved(b){
 function flashSaved(b){
   const label=b.querySelector('span');
   clearTimeout(savedTimers.get(b));
-  label.textContent='Saved';
   b.classList.add('ok');
   reveal(label);
   savedTimers.set(b,setTimeout(()=>{ resetSaved(b); reveal(label,0,-4); },1550));

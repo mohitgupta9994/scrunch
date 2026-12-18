@@ -6,8 +6,8 @@ import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const assets=[
-  'index.html','controls.css','compare.js','manifest.webmanifest',
-  'favicon.svg','favicon.png','apple-touch-icon.png','icon-192.png','icon-512.png',
+  'index.html','controls.css','compare.js','visits.js','manifest.webmanifest',
+  'favicon.svg','favicon.png','favicon-48.png','apple-touch-icon.png','icon-192.png','icon-512.png',
   ...readdirSync(resolve(root,'vendor'),{recursive:true,withFileTypes:true})
     .filter(file=>file.isFile() && /\.(m?js|woff2|ttf|pfb|wasm)$/.test(file.name))
     .map(file=>resolve(file.parentPath,file.name).slice(root.length).split(sep).join('/')).sort()

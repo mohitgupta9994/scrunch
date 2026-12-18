@@ -4,6 +4,8 @@ function createPreview({fmt,saveItem,flashSaved,resetSaved,decode,isHeic}){
   const dialog=$('compare'), stage=$('stage'), frame=$('frame'), range=$('cmpRange');
   const before=$('beforeLayer'), after=$('afterLayer'), video=$('movie'), status=$('previewStatus');
   const steps=[1,1.5,2,3,4,6,8];
+  const arrows={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]};
+  frame.setAttribute('role','group');
   let active,drag;
   function report(text=''){
     status.textContent=text;
@@ -23,13 +25,25 @@ function createPreview({fmt,saveItem,flashSaved,resetSaved,decode,isHeic}){
   }
   function zoom(index){
     const old=steps[active.zoom],scale=steps[index];
+    const focused=document.activeElement;
     active.zoom=index;
     $('zoomOut').disabled=index===0;
     $('zoomIn').disabled=index===steps.length-1;
     $('zoomFit').textContent=index?scale+'×':'Fit';
     frame.classList.toggle('magnified',index>0);
+    frame.setAttribute('aria-label',index?'Pan comparison, '+scale+'× zoom':'Comparison preview');
+    if(index){
+      frame.tabIndex=0;
+      frame.setAttribute('aria-keyshortcuts',Object.keys(arrows).join(' '));
+    }else{
+      frame.removeAttribute('tabindex');
+      frame.removeAttribute('aria-keyshortcuts');
+    }
     frame.style.setProperty('--scale',scale);
     pan(active.x*scale/old,active.y*scale/old);
+    // Disabling a focused zoom button at either limit would drop keyboard focus.
+    if(focused===$('zoomIn') && focused.disabled) frame.focus();
+    if(focused===$('zoomOut') && focused.disabled) $('zoomFit').focus();
   }
   $('zoomOut').onclick=()=>zoom(Math.max(0,active.zoom-1));
   $('zoomFit').onclick=()=>zoom(0);
@@ -58,8 +72,11 @@ function createPreview({fmt,saveItem,flashSaved,resetSaved,decode,isHeic}){
   range.onkeydown=()=>frame.classList.add('keying');
   range.onpointerdown=()=>frame.classList.remove('keying');
   frame.onkeydown=e=>{
-    const delta={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]}[e.key];
-    if(active?.zoom && delta){ e.preventDefault(); pan(active.x+delta[0],active.y+delta[1]); }
+    if(!active?.zoom || drag || e.target!==frame || e.defaultPrevented || e.isComposing ||
+       e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !Object.hasOwn(arrows,e.key)) return;
+    const [x,y]=arrows[e.key];
+    e.preventDefault();
+    pan(active.x+x,active.y+y);
   };
   new ResizeObserver(()=>{ if(active && active.zoom) pan(active.x,active.y); }).observe(frame);
 

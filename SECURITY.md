@@ -16,6 +16,12 @@ Re-encoded images omit GPS tags. Files marked **Kept** retain the original bytes
 
 The hosted site uses Vercel Web Analytics for anonymous, cookie-free visits and usage counts. The `Squeezed` event reports a file category and count range. The `Saved` event reports ranges for the number of files and space saved. Scrunch excludes filenames, file contents, previews and exact byte sizes from these events.
 
+[Exclude this browser](https://scrunch.guptamohit.com/#privacy) stores an opt-out in local storage. Scrunch also respects Global Privacy Control and the existing guptamohit.com visit exclusion cookie. These choices prevent analytics from loading and stop further events from open tabs.
+
+On the production domain, [visits.js](visits.js) checks [analytics eligibility](api/analytics.js) before loading the script. The endpoint compares the request address with private HMAC-SHA256 digests and returns only the decision. Scrunch does not save or log the address. The check sends no file data, credentials or referrer. The response bypasses caches. The hosting provider handles infrastructure logs separately.
+
+The Vercel secret `SCRUNCH_EXCLUDED_NETWORKS` contains a random 32-byte key followed by one digest per excluded public address, all hex-encoded and separated by colons. A match covers the devices sharing that address until the address changes. Analytics remains off when configuration or the check is unavailable.
+
 ## Site protections
 
 - [Deployment headers](vercel.json) configure HTTPS transport security, block framing and restrict access to the microphone, camera, location and payment APIs.

@@ -8,6 +8,7 @@
   box-shadow:var(--socket);transition:box-shadow .21s
 }
 .dial select{cursor:var(--cursor-action,pointer);padding-right:25px}
+.dial input[type="number"]{font-size:16px}
 .dial option{background:#111925;color:#eef6ff}
 .dial select:hover{box-shadow:var(--socket),0 0 0 1px #c3eaff66}
 .dial:has(select)::after{
@@ -89,6 +90,10 @@
 .questions details[open] summary::after{transform:rotate(45deg)}
 .questions :is(summary:hover,details[open] summary){color:var(--accent)}
 .questions p{padding:0 24px 21px 0;max-width:54ch}
+.visit-choice{display:flex;align-items:center;gap:10px;min-height:44px;margin:-9px 0 13px;color:var(--ink);cursor:var(--cursor-action,pointer)}
+.visit-choice input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--accent);cursor:inherit}
+#visitStatus{color:var(--accent);font-size:15px}
+#privacy{scroll-margin-top:28px}
 #how,#faq,.how-grid>div{scroll-margin-top:28px}
 
 /* Registered before/after images and PDF canvases share a movable camera. */
@@ -104,6 +109,11 @@
 #movie{width:100%;max-height:68dvh;background:black}
 #frame{max-width:100%;max-height:100%;cursor:var(--cursor-slide,ew-resize);overflow:hidden}
 #frame.magnified{cursor:grab}
+#frame:focus-visible{outline:none;border-radius:0}
+#frame:focus-visible::after{
+  content:"";position:absolute;inset:3px;pointer-events:none;
+  outline:3px solid var(--accent);border:2px solid #060910
+}
 #frame.moving.magnified{cursor:grabbing}
 #frame .divider{pointer-events:auto;cursor:var(--cursor-slide,ew-resize)}
 .preview-layer{overflow:hidden}

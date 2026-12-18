@@ -28,11 +28,13 @@ Scrunch tries to meet the target. A receipt marked “Over 2 MB” means the res
 
 ## Saving and privacy
 
-If a batch finishes in the background, **Done** appears in the tab title. Save individual results or download a ZIP. Scrunch replaces spaces and special characters with dashes in new filenames. For example, `Team photo.heic` becomes `Team-photo-scrunched.jpg` with **Same**.
+When a batch finishes in the background, the tab title shows **Done** or counts of ready and failed files. Save individual results or download a ZIP of the ready files. Scrunch replaces spaces and special characters with dashes in new filenames. For example, `Team photo.heic` becomes `Team-photo-scrunched.jpg` with **Same**.
 
 File contents stay on your device. Clearing the tray, reloading or closing the tab drops the queue. The browser remembers your compression settings, sound preference and total space saved on export. Sound is on by default.
 
 The hosted app uses cookie-free Vercel Web Analytics for anonymous visits, file categories and rounded counts of files processed and space saved. Scrunch excludes file names, contents, previews and exact sizes from analytics.
+
+You can [exclude this browser from analytics](https://scrunch.guptamohit.com/#privacy). Scrunch remembers that choice on this device. Before analytics loads, the site checks the request IP against private network exclusions without saving the address in the app.
 
 After **Offline ready** appears, the browser has cached the app and its tools, including AVIF encoding and HEIC decoding. Reopen Scrunch offline in the same browser. **Install Scrunch** is available in supported browsers.
 
