@@ -198,7 +198,7 @@ h1,h2,h3,p{margin:0}
 .bezel .screw.tl{left:9px;top:9px}.bezel .screw.tr{right:9px;top:9px}.bezel .screw.bl{left:9px;bottom:9px}.bezel .screw.br{right:9px;bottom:9px}
 /* The header and plate share the same clearance from the corner screws. */
 .top,.plate{padding-inline:calc(40px - var(--case-pad))}
-.plate{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.plate{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
 .plate-tag{padding:3px 9px;border-radius:5px;box-shadow:inset 0 1px 2px rgba(0,0,0,.28),0 1px 0 var(--body-hi)}
 .plate-txt{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .grille{flex:none;margin-left:auto;margin-right:12px;width:64px;height:14px;border-radius:3px;background:var(--mesh),#343b45;box-shadow:inset 0 1px 4px #030608,0 1px #fff2}
@@ -287,7 +287,7 @@ h1,h2,h3,p{margin:0}
   0%{transform:translateY(-100%);box-shadow:0 3px 22px #95deff73}
   100%{transform:translateY(0);box-shadow:0 2px 8px transparent}
 }
-.lcd-top,.lcd-foot{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;color:var(--lcd-soft);letter-spacing:.06em;text-transform:uppercase}
+.lcd-top,.lcd-foot{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--lcd-soft);letter-spacing:.06em;text-transform:uppercase}
 #lcdStatus{display:inline-flex;align-items:center;gap:6px;color:var(--lcd-ink);font-weight:700}
 #lcdStatus.ok::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:var(--lcd-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23061019' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.5 4.5 8.5-9.5'/%3E%3C/svg%3E") center/10px 10px no-repeat}
 .lcd{container-type:inline-size}
@@ -322,7 +322,7 @@ h1,h2,h3,p{margin:0}
 .lcd-rows div{display:flex;justify-content:space-between;gap:12px}
 .lcd-rows span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .lcd-rows span:last-child{white-space:nowrap;font-weight:700}
-.lcd-rows .kept{font-size:11px;font-weight:700;background:rgba(129,218,255,.14);border-radius:5px;padding:1px 6px;margin-left:6px}
+.lcd-rows .kept{font-size:13px;font-weight:700;background:rgba(129,218,255,.14);border-radius:5px;padding:1px 6px;margin-left:6px}
 .lcd-foot b{color:var(--lcd-ink);font-weight:700}
 .lcd-rows .hint{color:var(--lcd-soft)}
 
@@ -331,7 +331,7 @@ h1,h2,h3,p{margin:0}
 .panel h2{font-size:16px;font-weight:600}
 .panel h2#lvLabel{font-family:var(--display);font-size:18px;line-height:1.1;letter-spacing:-.01em}
 .sq-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.sq-name{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--accent);background:#0a101a;border-radius:5px;padding:5px 9px;box-shadow:var(--socket);text-transform:uppercase;letter-spacing:.06em}
+.sq-name{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--accent);background:#0a101a;border-radius:5px;padding:5px 9px;box-shadow:var(--socket);text-transform:uppercase;letter-spacing:.06em}
 .fader{position:relative;padding:0 13px;--pos:33.333%}
 .fader-track{position:relative;height:44px;cursor:pointer;touch-action:none}
 .fader-slot{position:absolute;left:0;right:0;top:16px;height:12px;border-radius:6px;background:#141517;box-shadow:inset 0 2px 3px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08)}
@@ -372,14 +372,14 @@ h1,h2,h3,p{margin:0}
 .ro{padding:9px 10px 10px 12px;display:flex;flex-direction:column;gap:1px;min-width:0;transition:opacity .22s,filter .22s}
 .ro+.ro{border-left:1px solid #43454A}
 .ro.dim{opacity:.76;filter:saturate(.3)}
-.ro-k{display:flex;align-items:center;gap:5px;font-size:12px;color:#A1A1A6}
+.ro-k{display:flex;align-items:center;gap:5px;font-size:13px;color:#A1A1A6}
 .ro-v{font-family:var(--display);font-weight:600;font-size:clamp(16px,1.5vw,21px);line-height:1.15;white-space:nowrap}
 @media(min-width:1121px){
   .modules{display:grid;grid-template-columns:1fr 1.4fr 1.1fr}
   .ro{padding-inline:7px 4px}
   .ro-c{font-size:clamp(11px,.94vw,12px)}
 }
-.ro-c{font-size:12px;color:#A1A1A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ro-c{font-size:13px;color:#A1A1A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fmt{display:flex;align-items:center;gap:9px;padding-top:6px;flex-wrap:wrap}
 .fmt>span{flex-basis:100%}
 .fmt>span{font-size:14px;font-weight:600;white-space:nowrap}
@@ -404,7 +404,7 @@ h1,h2,h3,p{margin:0}
 .tray-actions{display:flex;gap:inherit;align-items:center}
 .tray-top h2{font-family:var(--display);font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:600;color:var(--well-ink);margin-right:auto}
 .tray-total{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;height:48px;margin-right:6px;line-height:1.15}
-.tray-total span{font:11px var(--mono);text-transform:uppercase;color:var(--well-soft)}
+.tray-total span{font:13px var(--mono);text-transform:uppercase;color:var(--well-soft)}
 .tray-total b{font-family:var(--mono);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* The tray expands without compressing the paper inside it. */
 .tray>*{flex-shrink:0}
@@ -450,10 +450,10 @@ h1,h2,h3,p{margin:0}
 .card.row1 .tk-head{padding-top:18px}
 .tk-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background-image:radial-gradient(circle,#1D1D1F 1px,transparent 1.3px);background-size:6px 3px;opacity:.28}
 .tk-head svg{flex:none;color:var(--ink-print)}
-.tk-kind{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.tk-kind{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase}
 .tk-fact{
   margin-left:auto;text-align:right;overflow-wrap:anywhere;
-  font:700 12px/1.1 var(--mono);letter-spacing:.025em;font-variant-numeric:tabular-nums;
+  font:700 13px/1.1 var(--mono);letter-spacing:.025em;font-variant-numeric:tabular-nums;
   color:var(--ink-print);mix-blend-mode:multiply
 }
 .tk-fact:empty{display:none}
@@ -465,13 +465,13 @@ h1,h2,h3,p{margin:0}
 /* Keep full-width ink below the 58px stamp, even on a one-line receipt. */
 .tk-description{display:flex;flex-direction:column;gap:5px;min-height:61px;padding-right:70px}
 .card-name{font-size:17px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.tk-meta{font-size:12px;color:#4b473f;line-height:1.35;text-wrap:balance;font-family:var(--mono)}
+.tk-meta{font-size:13px;color:#4b473f;line-height:1.35;text-wrap:balance;font-family:var(--mono)}
 .tk-dims{display:flex;align-items:center;margin-top:4px}
 .tk-dims svg{flex:none;display:block}
 .tk-dims .d{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .tk-dims b{font-size:13px;font-weight:700;color:var(--ink-print);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tk-dims s{font-size:12px;color:#58554f;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tk-dims .dtag{font-size:11px;font-weight:700;color:#58554f;margin-left:5px}
+.tk-dims s{font-size:13px;color:#58554f;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk-dims .dtag{font-size:13px;font-weight:700;color:#58554f;margin-left:5px}
 .tk-sizes{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
 .tk-new{font-family:var(--display);font-weight:700;font-size:clamp(18px,8cqi,26px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
 .tk-new.flat{font-size:20px;color:#58554f}
@@ -484,7 +484,7 @@ h1,h2,h3,p{margin:0}
 .tk-stub{display:flex;align-items:center;gap:8px;padding:11px 14px 15px}
 .tk-saved span,.tk-saved b{white-space:nowrap}
 .tk-saved{margin-right:auto;min-width:0}
-.tk-saved span{display:block;font-size:10px;color:#555047;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tk-saved span{display:block;font-size:13px;color:#555047;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .tk-saved b{display:block;font-family:var(--mono);font-weight:600;font-size:15px;white-space:nowrap}
 .tk-saved b.flat{color:#58554f}
 .tk-stub button{
@@ -494,7 +494,7 @@ h1,h2,h3,p{margin:0}
   color:var(--paper);background:var(--ink-print);cursor:pointer;
   transition:color .18s,background-color .18s,border-color .18s,transform .15s var(--detent),opacity .18s
 }
-.tk-stub .tk-cmp{width:44px;padding:0;background:transparent;color:var(--ink-print);border-color:#22222c70}
+.tk-stub .tk-cmp{gap:6px;padding:0 10px;background:transparent;color:var(--ink-print);border-color:#22222c70}
 .tk-stub button:enabled:hover{background:var(--stamp);border-color:var(--stamp);color:var(--paper)}
 .tk-stub button:active{transform:translateY(1px)}
 .tk-stub button:disabled{opacity:.45;cursor:default}
@@ -503,14 +503,19 @@ h1,h2,h3,p{margin:0}
   .tk-stub{padding-inline:8px;gap:6px}
   .tk-stub button{padding-inline:9px;font-size:13px}
   .tk-saved b{font-size:13px}
-  .tk-dims b,.tk-dims s{white-space:normal;font-size:11px}
+  .tk-dims b,.tk-dims s{white-space:normal;font-size:13px}
 }
 
 .tk-stub button.tk-cmp svg{width:20px;height:20px;transition:transform .28s var(--detent)}
 .tk-stub .tk-cmp:enabled:hover svg{transform:scale(1.1)}
 .tk-stub [data-act="save"]{min-width:76px;padding-inline:9px}
 .tk-stub button.ok:enabled{background:transparent;color:#1a614d;border-color:currentColor}
-@container(max-width:235px){.tk-stub [data-act="save"]{min-width:54px;padding-inline:4px;font-size:11px}}
+@container(max-width:325px){
+  .tk-stub{flex-wrap:wrap}
+  .tk-saved{flex:1 0 100%;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .tk-stub button{flex:1}
+}
+@container(max-width:235px){.tk-stub [data-act="save"]{min-width:54px;padding-inline:4px;font-size:13px}}
 
 /* Product notes */
 .how{
@@ -620,7 +625,7 @@ dialog[open] .tag.r{animation-delay:.15s}
 .panel h2#lvLabel,.tray-top h2,.fmt>span,.plate{
   font:600 13px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 2px #0009
 }
-.fmt>span,.plate{font-size:11px}
+.fmt>span,.plate{font-size:13px}
 .fader-track::before{
   content:"";position:absolute;inset:4px 0 auto;height:6px;
   background:repeating-linear-gradient(90deg,#adb6c2aa 0 1px,transparent 1px calc(100% / 30))
@@ -639,13 +644,13 @@ dialog[open] .tag.r{animation-delay:.15s}
 }
 @media(min-width:701px) and (max-width:760px),(min-width:1121px) and (max-width:1180px){
   .ro{padding-inline:5px 3px}
-  .ro-c{font-size:11px}
+  .ro-c{font-size:13px}
 }
 @media(max-width:355px){
   .top .vent{display:none}
-  .keys.formats .key{font-size:12px}
-  .stops label,.ro-c{font-size:11px}
-  .lcd-top,.lcd-foot{letter-spacing:0;font-size:11px}
+  .keys.formats .key{font-size:13px}
+  .stops label,.ro-c{font-size:13px}
+  .lcd-top,.lcd-foot{letter-spacing:0;font-size:13px}
 }
 /* Every cap has parallel edges. The hit area includes the visible front. */
 .key{
@@ -661,9 +666,9 @@ dialog[open] .tag.r{animation-delay:.15s}
 }
 .key::after{content:"";position:absolute;inset:100% 0 auto;height:var(--drop)}
 .hopper .key-big{--drop:7px;--thick:8px;min-height:55px;margin-bottom:6px;padding:12px 14px 13px;font-size:17px}
-.keys.formats .key{padding:10px 1px 11px;min-height:46px;white-space:nowrap;font-size:clamp(11px,4.75cqi,14px)}
+.keys.formats .key{padding:10px 1px 11px;min-height:46px;white-space:nowrap;font-size:clamp(13px,4.75cqi,14px)}
 @media (min-width:1121px) and (max-width:1320px){
-  .keys.formats .key{font-size:clamp(11px,4.75cqi,13px)}
+  .keys.formats .key{font-size:13px}
   .panel{padding-inline:16px}
 }
 .keys input:checked+.key{--drop:2px;--thick:3px}
@@ -701,6 +706,11 @@ dialog[open] .tag.r{animation-delay:.15s}
   .wrap{padding-top:clamp(32px,50vh - 330px,66px)}
   .machine{padding-block:22px;gap:18px}
 }
+/* Short laptop screens: keep the whole machine in view without scrolling. */
+@media (min-width:1121px) and (max-height:760px){
+  .wrap{padding-top:14px}
+  .machine{padding-block:15px;gap:13px}
+}
 @media (min-width:701px) and (max-width:1120px){
   .modules{display:grid;grid-template-columns:1fr 1fr}
   .bezel{grid-column:1/-1;grid-row:2}
@@ -732,7 +742,7 @@ dialog[open] .tag.r{animation-delay:.15s}
   .lcd-hero{gap:10px;min-height:76px}
   .lcd-badge{width:74px;height:74px}
   .lcd-badge b{font-size:18px}
-  .lcd-badge span{font-size:12px;margin-top:2px}
+  .lcd-badge span{font-size:13px;margin-top:2px}
   .lcd-big{font-size:min(44px,17cqi)}
   .lcd-big.idle{font-size:min(44px,14cqi)}
   .lcd-sub{white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -950,7 +960,7 @@ dialog[open] .tag.r{animation-delay:.15s}
       </details>
       <details id="privacy">
         <summary>What does Scrunch count?</summary>
-        <p>Vercel Web Analytics counts visits, file types, batch size ranges and approximate savings. File names, previews, contents and exact sizes stay on your device.</p>
+        <p>Vercel Web Analytics counts visits, the campaign tag in a shared link (such as “linkedin”), file types, batch size ranges and approximate savings. File names, previews, contents and exact sizes stay on your device.</p>
         <p>Before analytics loads, Scrunch checks whether your network is excluded. It uses the IP address on the request without saving it in the app.</p>
         <label class="visit-choice"><input id="excludeVisits" type="checkbox">Exclude this browser from analytics</label>
         <p id="visitStatus" role="status" hidden></p>
@@ -1017,7 +1027,7 @@ dialog[open] .tag.r{animation-delay:.15s}
       </div>
       <label class="custom-inner" id="localCustom">Quality <input id="localQuality" type="range" min="10" max="95" step="5"><output id="localValue" for="localQuality"></output></label>
       <div class="selectors per-file">
-        <button class="toggle" type="button" id="localAuto" aria-pressed="false">Auto</button>
+        <div class="dial"><span id="autoLabel">Adjust for me</span><button class="toggle" type="button" id="localAuto" aria-labelledby="autoLabel localAuto" aria-pressed="false">Auto</button></div>
         <label id="localFormatRow" class="dial">Image format<select id="localFormat"><option value="same">Same</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/avif">AVIF</option><option value="image/png">PNG</option></select></label>
       </div>
       <div class="amount">
@@ -1025,7 +1035,7 @@ dialog[open] .tag.r{animation-delay:.15s}
         <label class="dial">Unit<select id="unit"><option value="1000000">MB</option><option value="1000">KB</option></select></label>
       </div>
       <div class="config-actions">
-        <button class="key" id="useBatch" type="button">Use batch</button>
+        <button class="key" id="useBatch" type="button">Reset to batch settings</button>
         <button class="key key-big" type="submit">Apply</button>
       </div>
     </div>
@@ -2030,7 +2040,7 @@ function openTune(item=null){
   tune.classList.toggle('target-only',!item);
   $('#tuneTitle').textContent=item?'File settings':'Target per file';
   $('#tuneName').textContent=item?.file.name || '';
-  $('#useBatch').textContent=item?'Use batch':'No limit';
+  $('#useBatch').textContent=item?'Reset to batch settings':'No limit';
   $('#localFormatRow').hidden=item?.kind!=='image';
   setLocal(optionsFor(item));
   tune.showModal();
@@ -2873,7 +2883,15 @@ function renderLcd(final){
   $('#lcdCount').textContent = n + (n === 1 ? ' file' : ' files');
   // the queue
   const rows = $('#lcdRows'); rows.textContent = '';
-  state.items.slice(-2).forEach(i => {
+  // While working, lead with the file in progress, then the next one waiting.
+  let shown = state.items.slice(-2);
+  const open = state.items.filter(i => !isSettled(i));
+  if (busy && open.length) {
+    const lead = open.includes(current) ? current : open[0];
+    const next = open.find(i => i !== lead) || state.items.filter(isSettled).pop();
+    shown = [lead, next].filter(Boolean);
+  }
+  shown.forEach(i => {
     const d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span');
     a.textContent = i.file.name;
     if (!isSettled(i)) b.textContent = i === current ? (i.progress ? Math.floor(i.progress * 100) + '%' : 'scrunching') : 'waiting';
@@ -3049,7 +3067,7 @@ function updateItem(item){
       + '<div class="tk-body"><div class="tk-description"><p class="card-name"></p><p class="tk-meta"></p></div><p class="tk-plan" hidden></p><div class="tk-sizes"><span class="tk-new"></span><s class="tk-old"></s></div><p class="tk-stamp"></p></div>'
       + '<div class="tk-perf" aria-hidden="true"></div>'
       + '<div class="tk-stub card-acts"><p class="tk-saved"><span>You saved</span><b></b></p>'
-      + '<button type="button" class="tk-cmp" data-act="compare" aria-label="Compare before and after" title="Compare before and after">' + CMP_ICON + '</button>'
+      + '<button type="button" class="tk-cmp" data-act="compare" aria-label="Compare before and after" title="Compare before and after">' + CMP_ICON + '<span>Compare</span></button>'
       + '<button type="button" data-act="save"><span>Save</span></button></div>';
     el.querySelector('.tk-kind').textContent = KIND_LABEL[item.kind];
     const name=el.querySelector('.card-name');
@@ -3133,6 +3151,7 @@ function updateItem(item){
   if(compare){
     compare.hidden=failed || (item.kept && item.kind!=='video');
     compare.disabled=compare.hidden;
+    compare.querySelector('span').textContent=item.kind==='video'?'Preview':'Compare';
     compare.title= item.kind==='video' ? 'Preview video' : item.kind==='pdf' ? 'Compare PDF pages' : 'Compare before and after';
     compare.setAttribute('aria-label',compare.title);
   }

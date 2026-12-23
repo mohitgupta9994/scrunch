@@ -1,7 +1,7 @@
 @font-face{font-family:Outfit;src:url(vendor/outfit-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Unbounded;src:url(vendor/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
 .selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;cursor:default}
-.dial{position:relative;display:grid;min-width:0;gap:6px;font:600 11px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--soft);text-shadow:0 1px 2px #0009}
+.dial{position:relative;display:grid;min-width:0;gap:6px;font:600 13px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--soft);text-shadow:0 1px 2px #0009}
 .dial select,.dial input{
   font:500 15px/1.2 var(--text);appearance:none;min-width:0;width:100%;height:42px;
   border:0;border-radius:7px;padding:0 10px;color:#edf6ff;background:linear-gradient(154deg,#1e2835,#0d131d);
@@ -42,7 +42,7 @@
 .how h2{font-size:clamp(28px,3.15vw,46px)}
 .how .storage-note{color:var(--ground-soft);font:400 15px/1.55 var(--text);max-width:40ch;margin-top:16px}
 .availability{margin-top:28px;gap:20px}
-.availability span{font:600 12px var(--mono);color:#c5e4f3;text-transform:uppercase;letter-spacing:.07em}
+.availability span{font:600 13px var(--mono);color:#c5e4f3;text-transform:uppercase;letter-spacing:.07em}
 #tune{width:min(440px,calc(100vw - 28px))}
 .config{display:grid;gap:18px;padding:4px 21px 22px}
 .config-name{overflow-wrap:anywhere;color:var(--accent);font:13px/1.4 var(--mono)}
@@ -58,14 +58,14 @@
 .tk-adjust:hover{background:#22222a1f}
 .tk-head .tk-adjust svg{color:inherit}
 .tuned .tk-adjust{background:var(--ink-print);color:var(--paper)}
-.tk-plan{font:600 11px/1.4 var(--mono);color:#185a48;margin-top:4px}
+.tk-plan{font:600 13px/1.4 var(--mono);color:#185a48;margin-top:4px}
 .tk-plan.over{color:var(--stamp)}
 @container(max-width:290px){
   .tk-head{gap:4px;padding-inline:10px 6px}
-  .tk-fact{font-size:11px}
+  .tk-fact{font-size:13px}
 }
 @container(max-width:255px){
-  .tk-fact{font-size:10px}
+  .tk-fact{font-size:13px}
   .k-video .tk-kind{display:none}
 }
 @media(max-width:900px){.how{grid-template-columns:1fr;gap:32px}.how .storage-note{max-width:58ch}}
@@ -73,9 +73,9 @@
 @media(max-width:370px),(min-width:701px) and (max-width:760px),(min-width:1121px) and (max-width:1220px){
   .dial select{font-size:13px;padding-left:7px;padding-right:18px}
   .dial:has(select)::after{right:8px}
-  .dial,.plate{font-size:10px}
+  .dial,.plate{font-size:13px}
   .sq-head{gap:5px}
-  .sq-name{font-size:10px}
+  .sq-name{font-size:13px}
 }
 @media(min-width:901px){.how-intro{position:sticky;top:55px}}
 .how.faq{margin-top:0}
@@ -104,7 +104,7 @@
 
 /* Registered before/after images and PDF canvases share a movable camera. */
 .preview-tools,.preview-tools>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.preview-tools{justify-content:space-between;padding:3px 18px 15px;font:12px var(--mono)}
+.preview-tools{justify-content:space-between;padding:3px 18px 15px;font:13px var(--mono)}
 .preview-tools button{font:600 14px var(--text);min-width:37px;min-height:36px}
 .preview-tools button:disabled{opacity:.48;cursor:default}
 #zoom{margin-left:auto}
@@ -140,9 +140,9 @@
   .preview-tools{padding-inline:11px}
   .preview-tools,.preview-tools>div{gap:6px}
   .preview-tools button{padding-inline:7px;min-width:31px}
-  #versions button{font-size:12px}
+  #versions button{font-size:13px}
   .dlg-foot{padding-inline:10px}
-  .tag{padding:5px;font-size:10px}
+  .tag{padding:5px;font-size:13px}
 }
 @media(max-width:360px){
   .dlg-foot{gap:6px;padding-inline:8px}
@@ -155,4 +155,10 @@
   #stage{--preview-height:max(110px,100dvh - 228px)}
   #stage.video{min-height:min(160px,100dvh - 146px)}
   #movie{max-height:calc(100dvh - 146px)}
+}
+.config-name{text-wrap:balance}
+@media(max-width:360px){
+  .dial{letter-spacing:0}
+  .config-actions{grid-template-columns:1fr 1fr}
+  .config-actions .key{padding-inline:4px;font-size:14px}
 }

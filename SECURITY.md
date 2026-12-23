@@ -14,7 +14,7 @@ Re-encoded images omit GPS tags. Files marked **Kept** retain the original bytes
 
 ## Analytics
 
-The hosted site uses Vercel Web Analytics for anonymous, cookie-free visits and usage counts. The `Squeezed` event reports a file category and count range. The `Saved` event reports ranges for the number of files and space saved. Scrunch excludes filenames, file contents, previews and exact byte sizes from these events.
+The hosted site uses Vercel Web Analytics for anonymous, cookie-free visits and usage counts. The `Squeezed` event reports a file category and count range. The `Shared link` event reports the campaign tag in a link, such as `linkedin`. The `Saved` event reports ranges for the number of files and space saved. Scrunch excludes filenames, file contents, previews and exact byte sizes from these events.
 
 [Exclude this browser](https://scrunch.guptamohit.com/#privacy) stores an opt-out in local storage. Scrunch also respects Global Privacy Control and the existing guptamohit.com visit exclusion cookie. These choices prevent analytics from loading and stop further events from open tabs.
 

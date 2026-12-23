@@ -5,6 +5,12 @@
   const status = document.getElementById('visitStatus');
   const privacy = document.getElementById('privacy');
   const production = location.hostname === 'scrunch.guptamohit.com';
+  // Keep only campaign tags from shared links, and only short plain words.
+  // Everything else after the "?" is dropped.
+  const tags = new URLSearchParams();
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    if (/^utm_(source|medium|campaign)$/.test(key) && /^[\w.-]{1,40}$/.test(value)) tags.set(key, value);
+  }
   let sessionOnly = false;
   let eligible = false;
   let request = 0;
@@ -44,8 +50,13 @@
       // Recheck even after the script loads, including changes in other tabs.
       window.va('beforeSend', event => {
         if (!eligible || excluded()) return null;
-        return { ...event, url: location.origin + location.pathname };
+        return { ...event, url: location.origin + location.pathname + (tags.size ? '?' + tags : '') };
       });
+      if (tags.has('utm_source')) {
+        window.va('event', { name: 'Shared link', data: {
+          source: tags.get('utm_source'), campaign: tags.get('utm_campaign') || 'none'
+        } });
+      }
       const script = document.createElement('script');
       script.src = '/_vercel/insights/script.js';
       document.head.appendChild(script);
