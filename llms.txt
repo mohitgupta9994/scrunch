@@ -21,7 +21,7 @@
 
 ## Privacy and offline use
 
-Clearing the tray, reloading or closing the tab removes the queue. The browser remembers settings, sound and cumulative bytes saved. The hosted site uses anonymous, cookie-free Vercel Web Analytics for visits, file categories and rounded counts of files processed and space saved. Analytics excludes file contents, names, previews and exact sizes.
+Clearing the tray, reloading or closing the tab removes the queue. The browser remembers settings, sound and cumulative bytes saved. The hosted site uses anonymous, cookie-free Vercel Web Analytics for visits, campaign tags in shared links, file categories and rounded counts of files processed and space saved. Analytics excludes file contents, names, previews and exact sizes.
 
 The [browser opt-out](https://scrunch.guptamohit.com/#privacy) is stored locally. Before analytics loads, the hosted site checks the request IP against private network exclusions without saving the address in the app.
 

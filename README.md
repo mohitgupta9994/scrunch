@@ -16,7 +16,7 @@ A size target applies to **each file**. If Scrunch can’t meet it, the receipt 
 
 Clearing the tray, reloading or closing the tab removes the queue. Kept originals retain their metadata. The browser remembers compression settings, sound preference and total bytes saved on export. Sound is on by default.
 
-The hosted site uses cookie-free Vercel Web Analytics for anonymous visits, file categories and rounded counts of files processed and space saved. Scrunch excludes filenames, file contents, previews and exact sizes from analytics. You can [exclude this browser](https://scrunch.guptamohit.com/#privacy) across networks. See [Security](SECURITY.md) for the network check and private reporting.
+The hosted site uses cookie-free Vercel Web Analytics for anonymous visits, campaign tags in shared links, file categories and rounded counts of files processed and space saved. Scrunch excludes filenames, file contents, previews and exact sizes from analytics. You can [exclude this browser](https://scrunch.guptamohit.com/#privacy) across networks. See [Security](SECURITY.md) for the network check and private reporting.
 
 Open Scrunch online and wait for **Offline ready**. The service worker caches the app, fonts and [bundled libraries](vendor/README.md), including WebAssembly codecs for AVIF output and HEIC decoding. You can then reopen Scrunch without a connection. **Install Scrunch** appears when the browser offers installation.
 
